@@ -1,0 +1,271 @@
+<!DOCTYPE html><html class="dark" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Bento: Bill Organizer | Case Study</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800,700,400&amp;f[]=hanken-grotesk@400,500,600&amp;f[]=instrument-serif@400&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cabinet+Grotesk:wght@100..900&amp;family=Hanken+Grotesk:wght@100..900&amp;display=swap" rel="stylesheet">
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "on-primary-container": "#552300",
+                "on-tertiary-fixed": "#2a1703",
+                "secondary": "#f8bd41",
+                "on-surface-variant": "#dec1b1",
+                "surface-bright": "#44372d",
+                "on-secondary-container": "#382700",
+                "error-container": "#93000a",
+                "border-high": "#5a3d28",
+                "surface-interactive": "#311f10",
+                "on-error": "#690005",
+                "inverse-surface": "#f4ded0",
+                "on-secondary-fixed": "#271900",
+                "primary-container": "#f07820",
+                "on-surface": "#f4ded0",
+                "on-tertiary-fixed-variant": "#5b4227",
+                "surface-variant": "#3f3228",
+                "secondary-container": "#bb8800",
+                "inverse-on-surface": "#3b2e24",
+                "error": "#ffb4ab",
+                "secondary-fixed": "#ffdea5",
+                "on-tertiary-container": "#432d15",
+                "on-background": "#f4ded0",
+                "on-primary-fixed": "#321200",
+                "on-secondary": "#412d00",
+                "tertiary-fixed-dim": "#e4c09d",
+                "on-tertiary": "#422c13",
+                "tertiary-fixed": "#ffdcbc",
+                "border-low": "#4a3120",
+                "surface-primary": "#221508",
+                "outline": "#a68b7d",
+                "inverse-primary": "#9a4600",
+                "tertiary-container": "#b49474",
+                "outline-variant": "#574237",
+                "on-primary": "#532200",
+                "primary-fixed": "#ffdbc9",
+                "surface-secondary": "#2a1c0f",
+                "on-error-container": "#ffdad6",
+                "surface-container-high": "#34281e",
+                "surface-tint": "#ffb68c",
+                "surface": "#1b1109",
+                "surface-container": "#291d14",
+                "tertiary": "#e4c09d",
+                "surface-container-lowest": "#160c05",
+                "background": "#1b1109",
+                "text-muted": "#b09070",
+                "on-secondary-fixed-variant": "#5d4200",
+                "secondary-fixed-dim": "#f8bd41",
+                "primary": "#ffb68c",
+                "primary-fixed-dim": "#ffb68c",
+                "surface-container-highest": "#3f3228",
+                "text-main": "#f0e6d8",
+                "surface-dim": "#1b1109",
+                "surface-container-low": "#241911",
+                "on-primary-fixed-variant": "#753400"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "spacing": {
+                "base": "4px",
+                "container-wide": "1200px",
+                "stack-md": "24px",
+                "margin-page": "clamp(2rem, 8vw, 6rem)",
+                "stack-sm": "12px",
+                "stack-lg": "48px",
+                "gutter": "24px",
+                "container-default": "960px"
+            },
+            "fontFamily": {
+                "headline-lg": ["Cabinet Grotesk"],
+                "caption-xs": ["Hanken Grotesk"],
+                "hero-display": ["Cabinet Grotesk"],
+                "body-base": ["Hanken Grotesk"],
+                "headline-lg-mobile": ["Cabinet Grotesk"],
+                "section-header": ["Cabinet Grotesk"],
+                "editorial-serif": ["Instrument Serif"],
+                "label-sm": ["Hanken Grotesk"],
+                "lead-text": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                "headline-lg": ["80px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "caption-xs": ["12px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                "hero-display": ["128px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "800"}],
+                "body-base": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                "headline-lg-mobile": ["48px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                "section-header": ["40px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                "editorial-serif": ["32px", {"lineHeight": "1.3", "fontWeight": "400"}],
+                "label-sm": ["14px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                "lead-text": ["20px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body {
+            background-color: #1b1109;
+            color: #f4ded0;
+            -webkit-font-smoothing: antialiased;
+        }
+        .grain-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.03;
+            background-image: url("https://www.transparenttextures.com/patterns/stardust.png");
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .timeline-line {
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, #f07820, transparent);
+        }
+    </style>
+</head>
+<body class="font-body-base text-body-base">
+<div class="grain-overlay"></div>
+<!-- TopNavBar -->
+<nav class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-page py-4 bg-background/80 dark:bg-background/80 backdrop-blur-md border-b border-low dark:border-low">
+<a href="/" class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-on-background dark:text-on-background hover:text-primary transition-colors">Bento</a>
+<div class="hidden md:flex gap-8 items-center">
+<a class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-colors duration-200" href="index.html">HOME</a>
+<a class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-colors duration-200" href="Love-always.html">LOVE ALWAYS AI</a>
+<a class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-colors duration-200" href="Neuro-venture.html">NEURO VENTURE</a>
+<a class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-colors duration-200" href="Itadaki-task.html">ITADAKI TASK</a>
+<a class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-colors duration-200" href="glucomood.html">GLUCOMOOD</a>
+<a class="font-label-sm text-label-sm uppercase tracking-wider text-primary dark:text-primary font-bold border-b border-primary pb-1" href="bento.html">BENTO</a>
+</div>
+<a class="bg-primary text-on-primary font-label-sm text-label-sm px-6 py-2 rounded-full hover:opacity-80 transition-opacity uppercase tracking-wider" href="JenB-iOS-Developer-Updated.pdf" target="_blank">RESUME</a>
+</nav>
+<main class="pt-32 pb-stack-lg">
+<!-- Hero Header -->
+<header class="px-margin-page mb-stack-lg transition-all duration-1000 opacity-100">
+<div class="flex flex-col md:flex-row items-baseline gap-6 mb-4">
+<h1 class="font-headline-lg text-headline-lg md:text-hero-display text-on-background">Bento</h1>
+<img alt="Bento Bill Organizer App Icon" class="w-24 h-24 md:w-32 md:h-32 rounded-[22%] shadow-2xl border border-low" src="bento-icon.png">
+</div>
+<p class="font-editorial-serif text-editorial-serif text-secondary max-w-2xl">
+            Your bills, packed like a bento, with a Sushi Champloo friend for each one.
+        </p>
+<div class="flex flex-wrap gap-6 mt-6">
+<a class="flex items-center gap-1 text-secondary hover:text-primary transition-colors font-label-sm uppercase tracking-wider text-sm" href="https://supahsushi.github.io/bento/" target="_blank">OFFICIAL WEBSITE<span class="material-symbols-outlined text-sm">north_east</span></a>
+<span class="flex items-center gap-2 font-label-sm uppercase tracking-wider text-sm text-on-surface-variant"><span class="w-2 h-2 bg-amber-500 rounded-full"></span>In App Review</span>
+</div>
+</header>
+<!-- Bento Timeline Section -->
+<section class="px-margin-page mb-stack-lg transition-all duration-1000 opacity-100">
+<h2 class="font-section-header text-center text-on-background mb-stack-lg uppercase tracking-widest">BENTO TIMELINE</h2>
+<div class="max-w-4xl mx-auto relative pl-12 space-y-16">
+<div class="timeline-line"></div>
+<div class="relative">
+<div class="absolute -left-[52px] w-10 h-10 bg-primary text-on-primary rounded-full flex items-center justify-center font-bold text-xl z-10 shadow-lg shadow-primary/20">1</div>
+<div><h3 class="font-section-header text-2xl text-on-background mb-3">01: Why I Made Bento</h3><p class="font-lead-text text-secondary opacity-90">I tried a bunch of bill trackers and organizers, but I didn't really like any of them. Most felt like spreadsheets: useful, but stressful to open. So I thought of making my own, one that's tied to my Sushi Champloo characters, so checking on bills feels a little less scary and maybe even a little cute.</p></div>
+</div>
+<div class="relative">
+<div class="absolute -left-[52px] w-10 h-10 bg-primary text-on-primary rounded-full flex items-center justify-center font-bold text-xl z-10 shadow-lg shadow-primary/20">2</div>
+<div class="grid md:grid-cols-2 gap-8 items-center">
+<div><h3 class="font-section-header text-2xl text-on-background mb-3">02: Packing Bills Like a Bento</h3><p class="font-lead-text text-secondary opacity-90">A bento box already has the right shape for this. Bento's home screen is a red lacquer box with four compartments: Due Soon, This Month, Paid and Subscriptions. Each compartment shows its total at a glance, and every bill gets a Sushi Champloo friend based on its category, so you can recognize a bill before you even read it.</p></div>
+<img alt="Bento home screen on iPhone Duo, folded" class="rounded-xl border border-low shadow-2xl max-w-full h-auto md:max-w-xs mx-auto" src="bento-home-folded.jpg">
+</div>
+</div>
+<div class="relative">
+<div class="absolute -left-[52px] w-10 h-10 bg-primary text-on-primary rounded-full flex items-center justify-center font-bold text-xl z-10 shadow-lg shadow-primary/20">3</div>
+<div class="grid md:grid-cols-2 gap-8 items-center">
+<div><h3 class="font-section-header text-2xl text-on-background mb-3">03: Designed for Two Screens</h3><p class="font-lead-text text-secondary opacity-90">I built Bento for iPhone Duo, and every screen has two layouts. Folded, the whole bento fits on the front display with a side rail for navigation. Unfolded, Home spreads out into the bento plus a Coming Up list and progress for the month, side by side. Getting each screen to feel right in both postures, without anything getting cut off, was the biggest design challenge.</p></div>
+<img alt="Bento home screen on iPhone Duo, unfolded" class="rounded-xl border border-low shadow-2xl max-w-full h-auto" src="bento-home-unfolded.jpg">
+</div>
+</div>
+<div class="relative">
+<div class="absolute -left-[52px] w-10 h-10 bg-primary text-on-primary rounded-full flex items-center justify-center font-bold text-xl z-10 shadow-lg shadow-primary/20">4</div>
+<div class="grid md:grid-cols-2 gap-8 items-center">
+<div><h3 class="font-section-header text-2xl text-on-background mb-3">04: Making Paying Feel Good</h3><p class="font-lead-text text-secondary opacity-90">Paying a bill is a small win, so I wanted it to feel like one. When you mark a bill paid, a mascot pops up to celebrate and the bill moves into the Paid Bento. Under the box there's a little table setting with matcha, senbei and chopsticks, like you just finished your lunch.</p></div>
+<img alt="Paid Bento on iPhone Duo, unfolded" class="rounded-xl border border-low shadow-2xl max-w-full h-auto" src="bento-paid-unfolded.jpg">
+</div>
+</div>
+<div class="relative">
+<div class="absolute -left-[52px] w-10 h-10 bg-primary text-on-primary rounded-full flex items-center justify-center font-bold text-xl z-10 shadow-lg shadow-primary/20">5</div>
+<div><h3 class="font-section-header text-2xl text-on-background mb-3">05: Private by Design</h3><p class="font-lead-text text-secondary opacity-90">Bills are personal, so Bento has no accounts, no ads, no analytics and no tracking. Everything is stored only on the phone with SwiftData, reminders are scheduled as local notifications, and the app never connects to a bank or moves money. Its App Store privacy label is "Data Not Collected."</p></div>
+</div>
+<div class="relative">
+<div class="absolute -left-[52px] w-10 h-10 bg-primary text-on-primary rounded-full flex items-center justify-center font-bold text-xl z-10 shadow-lg shadow-primary/20">6</div>
+<div><h3 class="font-section-header text-2xl text-on-background mb-3">06: Bento Premium</h3><p class="font-lead-text text-secondary opacity-90">Bento is free for up to 3 bills. Bento Premium unlocks unlimited bills, reminders before each due date, the Bill Calendar, CSV export, any currency, and a Due Soon window of 3, 7 or 14 days. I built it with StoreKit 2: a yearly plan with a 1-week free trial, a monthly plan, and a one-time Lifetime purchase, plus Restore Purchases in Settings.</p></div>
+</div>
+<div class="relative">
+<div class="absolute -left-[52px] w-10 h-10 bg-primary text-on-primary rounded-full flex items-center justify-center font-bold text-xl z-10 shadow-lg shadow-primary/20">7</div>
+<div><h3 class="font-section-header text-2xl text-on-background mb-3">07: From Idea to App Store</h3><p class="font-lead-text text-secondary opacity-90">Bento 1.0 was submitted to Apple in November 2026. Along the way I learned a few App Store lessons: the name "Bento" was already taken, so the Home Screen name became "Bento Bills," and App Review asked for a screen recording from a real device, which I made with a TestFlight build on my Duo and resubmitted the same night.</p><p class="font-lead-text text-secondary opacity-90 mt-4">I also built Bento's website with its privacy policy, terms and support pages, all in the same lacquer and sushi style as the app.</p></div>
+</div>
+</div>
+</section>
+<!-- Vision Section / Accomplishment -->
+<section class="px-margin-page mb-stack-lg transition-all duration-1000 opacity-100">
+<div class="max-w-4xl mx-auto mb-stack-lg">
+<h2 class="font-section-header text-section-header text-on-background mb-4">What I’m trying to accomplish</h2>
+<p class="font-lead-text text-lead-text text-secondary">Bento is my way of making money stuff feel a little friendlier. I wanted a bill organizer that's calm, private and cute enough that you actually want to open it, so remembering a due date feels like checking your lunch instead of opening a bank statement.</p>
+<p class="font-lead-text text-lead-text text-secondary mt-6">It also pushed me as an iOS developer: designing one app for two very different screens, working with SwiftData, local notifications and StoreKit 2, and taking a new app all the way through App Store review.</p>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-stack-lg px-margin-page flex flex-col md:flex-row justify-between items-center gap-stack-md bg-surface-primary border-t border-low">
+<div class="flex flex-col gap-2">
+<div class="font-headline-lg text-headline-lg text-on-surface scale-75 origin-left">Bento</div>
+<p class="font-body-base text-body-base text-secondary opacity-80">© 2026 JenB. Your bills, packed like a bento.</p>
+</div>
+<div class="flex gap-8">
+<a class="font-body-base text-body-base text-text-muted hover:text-on-surface transition-all duration-300 hover:translate-y-[-2px]" href="https://www.linkedin.com/in/jin4/">LinkedIn</a>
+
+
+<a class="font-body-base text-body-base text-text-muted hover:text-on-surface transition-all duration-300 hover:translate-y-[-2px]" href="https://github.com/supahsushi">GitHub</a>
+</div>
+</footer>
+<script>
+    // Intersection Observer for fade-in effects
+    const observerOptions = {
+        threshold: 0.1
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('opacity-100');
+                entry.target.classList.remove('translate-y-4', 'opacity-0');
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('section, header').forEach(el => {
+        el.classList.add('transition-all', 'duration-1000', 'translate-y-4', 'opacity-0');
+        observer.observe(el);
+    });
+</script>
+
+
+
+
+
+
+</body></html>
