@@ -165,12 +165,17 @@
 <!-- Hero Header -->
 <header class="px-margin-page mb-stack-lg transition-all duration-1000 opacity-100">
 <div class="flex flex-col md:flex-row items-baseline gap-6 mb-4">
-<h1 class="font-headline-lg text-headline-lg md:text-hero-display text-on-background">GlucoMood</h1>
+<h1 class="font-headline-lg text-headline-lg md:text-hero-display text-on-background" style="font-size:clamp(56px,10vw,128px)">GlucoMood</h1>
 <img alt="GlucoMood App Icon" class="w-24 h-24 md:w-32 md:h-32 rounded-[22%] shadow-2xl border border-low" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCn2x2uY9q167lzdmQ_K_cj_LA5FPgxPOWlQF0uTIG3jZlA0CZfpHEQCkLVsiNz-K4LV7LfczTJ2n2DFg_zUbOrfPELo5LzE_Q61zjrHh4IzR88X1iv91Zda7SHx9TV-V-h1K26Y-x7zQ4nIMalXC7SRxUpW-LjI3JL0wOqlzAAsI2pLL6-Dz3Bu_8JqCyz5io9JMDE41I5OMnFhLl9l_j8J1FlpJnNn2SpoOaLvhthSdlWbVZizHsSehpjoJPamihPMpMGN0bNvVs">
 </div>
 <p class="font-editorial-serif text-editorial-serif text-secondary max-w-2xl">
             Health tracking reimagined, connecting your glucose and your emotions.
         </p>
+<div class="flex flex-wrap gap-6 mt-6">
+<a class="flex items-center gap-1 text-secondary hover:text-primary transition-colors font-label-sm uppercase tracking-wider text-sm" href="https://apps.apple.com/us/app/glucomood/id6807535514" target="_blank">VIEW ON APP STORE<span class="material-symbols-outlined text-sm">north_east</span></a>
+<a class="flex items-center gap-1 text-secondary hover:text-primary transition-colors font-label-sm uppercase tracking-wider text-sm" href="https://supahsushi.github.io/glucomood/" target="_blank">OFFICIAL WEBSITE<span class="material-symbols-outlined text-sm">north_east</span></a>
+<span class="flex items-center gap-2 font-label-sm uppercase tracking-wider text-sm text-on-surface-variant"><span class="w-2 h-2 bg-amber-500 rounded-full"></span>Version 1.1 update in progress</span>
+</div>
 </header>
 <!-- GlucoMood Timeline Section -->
 <section class="px-margin-page mb-stack-lg transition-all duration-1000 opacity-100">
@@ -209,7 +214,7 @@
 <h3 class="font-section-header text-2xl text-on-background mb-3">04 — Movement in Food Form</h3>
 <p class="font-lead-text text-secondary opacity-90">While building the activity side of GlucoMood, I wanted movement to feel more rewarding than another step counter. That became “Movement in Food Form,” a playful feature that turns daily movement into food equivalents and gives users a different way to understand their activity. Users can set their own step goal, and the food equivalent changes as they keep moving.</p>
 </div>
-<img alt="Movement in Food Form screen" class="rounded-xl border border-low shadow-2xl max-w-full h-auto" src="steps.png">
+<img alt="Movement in Food Form screen" class="rounded-xl border border-low shadow-2xl max-w-full h-auto" src="glucomood-steps.webp">
 </div>
 </div>
 <!-- Step 5 -->
@@ -228,10 +233,10 @@
 <h3 class="font-section-header text-2xl text-on-background mb-3">06 — Mimi AI</h3>
 <p class="font-lead-text text-secondary opacity-90">Mimi started as an idea for making GlucoMood feel more supportive, but eventually became a working AI wellness companion inside the app. She can have contextual conversations and respond to glucose information when it is available, while staying within clear safety boundaries. Mimi is designed for encouragement and general wellness support, not diagnosis, medication changes, insulin dosing, or replacing medical care.</p>
 </div>
-<img alt="Mimi AI screen" class="rounded-xl border border-low shadow-2xl max-w-full h-auto" src="Mimi Ai.png">
+<img alt="Mimi AI screen" class="rounded-xl border border-low shadow-2xl max-w-full h-auto" src="glucomood-mimi.webp">
 </div>
 <div class="mt-8">
-<p class="font-lead-text text-secondary opacity-90 mb-4">Mimi's brain lives as a Supabase Edge Function, not client-side Swift, so the OpenRouter API key never ships inside the app bundle at all &mdash; it's pulled from a server-side environment secret. This is the actual deployed source, safety guardrails and all.</p>
+<p class="font-lead-text text-secondary opacity-90 mb-4">Mimi's brain lives as a Supabase Edge Function, not client-side Swift, so the OpenRouter API key never ships inside the app bundle at all &mdash; it's pulled from a server-side environment secret. This is an early version of that function, safety guardrails and all. The live one has kept changing since.</p>
 <div class="rounded-xl overflow-hidden border border-low shadow-2xl bg-[#0d0d0d]">
 <div class="flex items-center gap-2 px-4 py-3 bg-[#1c1c1c] border-b border-low">
 <div class="flex gap-2">
@@ -372,6 +377,27 @@ function jsonResponse(payload: unknown, status = 200) {
 <h3 class="font-section-header text-2xl text-on-background mb-3">08 — From Idea to App Store</h3>
 <p class="font-lead-text text-secondary opacity-90">GlucoMood grew far beyond the app I originally planned. Some ideas changed, some were dropped, and new ones such as Movement in Food Form and Mimi became central to the experience. Along the way I worked with SwiftUI, SwiftData, HealthKit, StoreKit 2, AI/API integration, and the App Store submission process.</p>
 <p class="font-lead-text text-secondary opacity-90 mt-4">GlucoMood 1.0 was submitted to Apple for App Store review in September 2026 and went live on the App Store in October 2026. Building it taught me as much about making product decisions and knowing what not to build as it did about writing the code.</p>
+</div>
+</div>
+<!-- Step 9 -->
+<div class="relative">
+<div class="absolute -left-[52px] w-10 h-10 bg-primary text-on-primary rounded-full flex items-center justify-center font-bold text-xl z-10 shadow-lg shadow-primary/20">9</div>
+<div>
+<h3 class="font-section-header text-2xl text-on-background mb-3">09 — Designing for iPhone Duo</h3>
+<p class="font-lead-text text-secondary opacity-90">For version 1.1, I gave GlucoMood layouts made for iPhone Duo instead of stretching the regular iPhone screens. Folded, everything stays compact. Unfolded, Home puts the mascot beside your glucose history and movement, Steps shows the food next to your daily progress, and Mimi gets room for suggestions beside the conversation.</p>
+<p class="font-lead-text text-secondary opacity-90 mt-4">Color became part of it too. Home follows your glucose state, and Steps takes its colors from the food you pick.</p>
+<img alt="GlucoMood Home on iPhone Duo, unfolded and folded" class="rounded-xl border border-low shadow-2xl w-full h-auto mt-8" loading="lazy" src="glucomood-duo-home.webp">
+</div>
+</div>
+<!-- Step 10 -->
+<div class="relative">
+<div class="absolute -left-[52px] w-10 h-10 bg-primary text-on-primary rounded-full flex items-center justify-center font-bold text-xl z-10 shadow-lg shadow-primary/20">10</div>
+<div>
+<h3 class="font-section-header text-2xl text-on-background mb-3">10 — A Gentler Journal, and Apple Health</h3>
+<p class="font-lead-text text-secondary opacity-90">I redesigned Logs as the Glucose Journal, a calmer place to look back at readings by day and month. I also added two optional Apple Health features: saving your GlucoMood logs to Apple Health, and showing the readings a CGM or meter app shares there. Both stay off until you turn them on.</p>
+<p class="font-lead-text text-secondary opacity-90 mt-4">Those shared readings can arrive hours late, so GlucoMood shows the time of each one and never presents it as live. With health data, being honest about what a number means matters as much as showing it.</p>
+<p class="font-lead-text text-secondary opacity-90 mt-4">I completed this Version 1.1 work in December 2026.</p>
+<img alt="Glucose Journal on iPhone Duo, unfolded and folded" class="rounded-xl border border-low shadow-2xl w-full h-auto mt-8" loading="lazy" src="glucomood-duo-journal.webp">
 </div>
 </div>
 </div>
