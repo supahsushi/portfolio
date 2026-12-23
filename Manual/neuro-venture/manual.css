@@ -195,6 +195,7 @@ h3 { font-family: var(--pixel); font-size: clamp(.92rem, 1.5vw, 1.2rem); line-he
 .device-tabs button[aria-selected="true"] { color: var(--ink); background: var(--gold); font-weight: 700; }
 .device-panel { display: grid; gap: 2rem; }
 .device-panel { scroll-margin-top: 88px; }
+.device-panel[hidden] { display: none; }
 .device-step { display: grid; grid-template-columns: minmax(240px,.8fr) 1.2fr; align-items: center; gap: clamp(1.5rem,5vw,5rem); padding-bottom: 2rem; border-bottom: 1px dashed rgba(255,255,255,.15); }
 .device-step:nth-child(even) figure { order: 2; }
 .device-step figure { margin: 0; }
@@ -273,3 +274,19 @@ footer p { margin: 0; } footer span { color: var(--gold); }
 
 .widget-tag { display: inline-block; margin-left: .35rem; padding: .1rem .4rem; font-style: normal; font-size: .55rem; color: var(--ink); background: var(--gold); vertical-align: middle; }
 .widget-tag.free { background: var(--lime); }
+
+/* Focus timer guide */
+.focus-steps { display: grid; grid-template-columns: repeat(4,1fr); gap: 1.2rem; margin: 2.5rem 0; }
+.focus-step { min-width: 0; }
+.focus-shot { position: relative; }
+.focus-shot img { width: 100%; height: auto; border: 1px solid rgba(245,197,66,.55); box-shadow: var(--shadow); }
+.tap-ring { position: absolute; width: 17%; aspect-ratio: 1; transform: translate(-50%,-50%); border: 4px solid var(--gold); border-radius: 50%; box-shadow: 0 0 0 3px rgba(3,16,13,.75), 0 0 18px var(--gold); }
+.focus-copy { padding-top: 1rem; }
+.focus-number { display: inline-grid; place-items: center; width: 2.2rem; aspect-ratio: 1; margin-bottom: .7rem; color: var(--ink); background: var(--gold); font-family: var(--pixel); font-size: .8rem; }
+.focus-copy h3 { margin-bottom: .5rem; }
+.focus-copy p, .focus-notes p { margin-bottom: 0; color: rgba(255,245,216,.78); }
+.focus-notes .resource-card { padding: 1.4rem; }
+.focus-notes h3 { color: var(--gold); }
+.duo-wide { margin-top: 2.5rem; }
+@media (max-width: 900px) { .focus-steps { grid-template-columns: repeat(2,1fr); } }
+@media (max-width: 560px) { .focus-steps { grid-template-columns: 1fr; } .focus-shot { max-width: 300px; margin-inline: auto; } }
