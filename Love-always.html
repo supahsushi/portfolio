@@ -46,59 +46,59 @@
                 extend: {
                     "colors": {
                         "tertiary-container": "#b49474",
-                        "surface-container-lowest": "#160c05",
+                        "surface-container-lowest": "#1a0d08",
                         "on-error-container": "#ffdad6",
                         "on-secondary-fixed": "#271900",
-                        "surface-tint": "#ffb68c",
-                        "background": "#1b1109",
-                        "tertiary": "#e4c09d",
-                        "secondary-fixed-dim": "#f8bd41",
+                        "surface-tint": "#ffd23f",
+                        "background": "#ff7a32",
+                        "tertiary": "#ffd9b8",
+                        "secondary-fixed-dim": "#ffb52e",
                         "on-tertiary": "#422c13",
-                        "surface-variant": "#3f3228",
-                        "outline": "#a68b7d",
-                        "primary-fixed-dim": "#ffb68c",
-                        "border-low": "#4a3120",
+                        "surface-variant": "#45291c",
+                        "outline": "#d9a27e",
+                        "primary-fixed-dim": "#ffd23f",
+                        "border-low": "#6b3a22",
                         "tertiary-fixed": "#ffdcbc",
-                        "border-high": "#5a3d28",
+                        "border-high": "#8a4c2c",
                         "secondary-fixed": "#ffdea5",
-                        "surface-bright": "#44372d",
-                        "on-background": "#f4ded0",
-                        "primary": "#ffb68c",
-                        "secondary": "#f8bd41",
+                        "surface-bright": "#4f2f20",
+                        "on-background": "#fff8f1",
+                        "primary": "#ffd23f",
+                        "secondary": "#ffb52e",
                         "primary-fixed": "#ffdbc9",
-                        "surface-interactive": "#311f10",
+                        "surface-interactive": "#3a2218",
                         "on-secondary-fixed-variant": "#5d4200",
                         "on-tertiary-fixed": "#2a1703",
                         "on-secondary": "#412d00",
                         "on-tertiary-container": "#432d15",
                         "on-primary-fixed-variant": "#753400",
-                        "surface-container-highest": "#3f3228",
-                        "primary-container": "#f07820",
+                        "surface-container-highest": "#45291c",
+                        "primary-container": "#f26a2e",
                         "inverse-primary": "#9a4600",
-                        "surface-container-low": "#241911",
+                        "surface-container-low": "#2a170f",
                         "error-container": "#93000a",
-                        "on-primary-container": "#552300",
+                        "on-primary-container": "#ffffff",
                         "on-error": "#690005",
-                        "inverse-surface": "#f4ded0",
+                        "inverse-surface": "#fff8f1",
                         "on-primary-fixed": "#321200",
                         "on-tertiary-fixed-variant": "#5b4227",
-                        "text-muted": "#b09070",
+                        "text-muted": "#ffe3cf",
                         "tertiary-fixed-dim": "#e4c09d",
-                        "surface": "#1b1109",
+                        "surface": "#ff7a32",
                         "inverse-on-surface": "#3b2e24",
                         "error": "#ffb4ab",
-                        "on-surface": "#f4ded0",
-                        "outline-variant": "#574237",
+                        "on-surface": "#fff8f1",
+                        "outline-variant": "#6b3a22",
                         "secondary-container": "#bb8800",
-                        "text-main": "#f0e6d8",
-                        "surface-container": "#291d14",
-                        "surface-container-high": "#34281e",
-                        "surface-primary": "#221508",
-                        "on-primary": "#532200",
-                        "surface-secondary": "#2a1c0f",
-                        "surface-dim": "#1b1109",
+                        "text-main": "#fff8f1",
+                        "surface-container": "#2f1b13",
+                        "surface-container-high": "#3a2218",
+                        "surface-primary": "#24140e",
+                        "on-primary": "#2a1404",
+                        "surface-secondary": "#2f1b13",
+                        "surface-dim": "#ff7a32",
                         "on-secondary-container": "#382700",
-                        "on-surface-variant": "#dec1b1"
+                        "on-surface-variant": "#fff1e6"
                     },
                     "borderRadius": {
                         "DEFAULT": "0.25rem",
@@ -117,15 +117,15 @@
                         "container-default": "960px"
                     },
                     "fontFamily": {
-                        "headline-lg-mobile": ["Cabinet Grotesk"],
-                        "section-header": ["Cabinet Grotesk"],
-                        "headline-lg": ["Cabinet Grotesk"],
-                        "lead-text": ["Hanken Grotesk"],
-                        "caption-xs": ["Hanken Grotesk"],
-                        "label-sm": ["Hanken Grotesk"],
-                        "editorial-serif": ["Instrument Serif"],
-                        "hero-display": ["Cabinet Grotesk"],
-                        "body-base": ["Hanken Grotesk"]
+                        "headline-lg-mobile": ["Nunito", "ui-rounded", "-apple-system", "sans-serif"],
+                        "section-header": ["Nunito", "ui-rounded", "-apple-system", "sans-serif"],
+                        "headline-lg": ["Nunito", "ui-rounded", "-apple-system", "sans-serif"],
+                        "lead-text": ["Nunito", "ui-rounded", "-apple-system", "sans-serif"],
+                        "caption-xs": ["Nunito", "ui-rounded", "-apple-system", "sans-serif"],
+                        "label-sm": ["Nunito", "ui-rounded", "-apple-system", "sans-serif"],
+                        "editorial-serif": ["Nunito", "ui-rounded", "-apple-system", "sans-serif"],
+                        "hero-display": ["Nunito", "ui-rounded", "-apple-system", "sans-serif"],
+                        "body-base": ["Nunito", "ui-rounded", "-apple-system", "sans-serif"]
                     },
                     "fontSize": {
                         "headline-lg-mobile": ["48px", {"lineHeight": "1.2", "fontWeight": "700"}],
@@ -142,8 +142,18 @@
             },
         }
     </script>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
+<link href="case-theme.css" rel="stylesheet">
 </head>
 <body class="selection:bg-primary selection:text-on-primary">
+<div class="sc-deco" aria-hidden="true">
+<img class="sc-branch sc-tl" src="blossom-branch.svg" alt="">
+<img class="sc-branch sc-tr" src="blossom-branch.svg" alt="">
+<img class="sc-branch sc-bl" src="blossom-branch.svg" alt="">
+<img class="sc-mascot sc-m1 sc-bob" src="mascot-octopus.png" alt="">
+<img class="sc-mascot sc-m2 sc-bob" src="mascot-scallop.png" alt="">
+</div>
+
 <div class="grain-overlay"></div>
 <!-- Navigation -->
 <nav class="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-md border-b border-border-low">

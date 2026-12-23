@@ -1,0 +1,84 @@
+/* Sushi Champloo orange theme for Jen B.'s case study pages */
+:root { color-scheme: light dark; --sc-yellow:#ffd23f; --sc-gold:#ffb52e; --sc-panel:#24140e; --sc-panel2:#2f1b13; --sc-line:rgba(255,170,110,.22); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --sc-panel:#1a0d08; --sc-panel2:#24130c; }
+}
+:root[data-theme="dark"] { --sc-panel:#1a0d08; --sc-panel2:#24130c; }
+
+html { scroll-behavior: smooth; }
+body {
+  position: relative;
+  font-family: "Nunito", ui-rounded, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  color: #fff8f1 !important;
+  background:
+    radial-gradient(circle at 18% 6%, rgba(255,214,90,.45), transparent 36%),
+    radial-gradient(circle at 85% 28%, rgba(255,120,40,.5), transparent 40%),
+    linear-gradient(180deg, #ff7a32 0%, #e8461a 100%) !important;
+  background-attachment: fixed !important;
+  overflow-x: hidden;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body {
+    background:
+      radial-gradient(circle at 18% 6%, rgba(255,190,80,.32), transparent 36%),
+      linear-gradient(180deg, #d8521c 0%, #8f2a08 100%) !important;
+    background-attachment: fixed !important;
+  }
+}
+
+/* Page-level backgrounds let the orange show through */
+.bg-background, .bg-surface, main, section { background-color: transparent !important; }
+.grain { display: none !important; }
+
+/* Top bar */
+nav.fixed, header.fixed, nav[class*="backdrop-blur"] {
+  background: rgba(214, 70, 22, .78) !important;
+  border-color: rgba(255, 255, 255, .22) !important;
+  backdrop-filter: blur(12px);
+}
+
+/* Cards and panels become dark, rounded and glowing like the homepage */
+.bg-surface-primary, .bg-surface-secondary, .bg-surface-container, .bg-surface-container-low,
+.bg-surface-container-lowest, .bg-surface-container-high, .bg-surface-container-highest,
+.bg-surface-interactive, .glass-card {
+  background: linear-gradient(180deg, var(--sc-panel2), var(--sc-panel)) !important;
+  border-color: var(--sc-line) !important;
+  box-shadow: 0 18px 44px rgba(70, 18, 0, .32);
+}
+.rounded-xl, .rounded-2xl { border-radius: 26px !important; }
+.rounded-3xl { border-radius: 32px !important; }
+img.rounded-xl, img.rounded-2xl, img.rounded-3xl { border-radius: 22px !important; }
+
+/* Headlines: heavy, rounded, with the GlucoMood drop shadow */
+h1, h2 { font-weight: 900 !important; letter-spacing: -0.035em !important; text-shadow: 0 5px 0 rgba(120, 30, 0, .18); }
+h3, h4 { font-weight: 900 !important; }
+h3, h4, .text-secondary { color: var(--sc-gold); }
+.bg-surface-primary h3, .bg-surface-container-low h3, .bg-surface-primary h4, .bg-surface-container-low h4 { color: var(--sc-gold) !important; }
+p, li { font-weight: 600; }
+
+/* Buttons and pills */
+.bg-primary, .bg-primary-container {
+  background: #ffffff !important; color: #c93d0e !important; box-shadow: 0 10px 22px rgba(80, 20, 0, .3);
+}
+.bg-primary *, .bg-primary-container * { color: #c93d0e !important; }
+a.border, a[class*="border-primary"] { border-color: #ffffff !important; color: #ffffff !important; }
+.rounded-full { border-radius: 999px !important; }
+
+/* Code windows stay dark */
+pre, code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace !important; }
+
+/* Cherry blossom branches and Sushi Champloo mascots */
+.sc-deco { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+.sc-branch { position: absolute; width: min(360px, 42vw); height: auto; filter: drop-shadow(0 8px 14px rgba(80, 20, 0, .25)); }
+.sc-tl { left: -40px; top: 60px; }
+.sc-tr { right: -40px; top: 820px; transform: scaleX(-1); }
+.sc-bl { left: -50px; bottom: 220px; transform: rotate(-8deg); }
+.sc-mascot { position: absolute; width: 104px; height: auto; filter: drop-shadow(0 10px 14px rgba(40, 10, 0, .35)); }
+.sc-m1 { right: 3%; top: 120px; }
+.sc-m2 { left: 2%; bottom: 60px; }
+.sc-bob { animation: scbob 3.2s ease-in-out infinite; }
+@keyframes scbob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) { .sc-bob { animation: none; } }
+@media (max-width: 640px) { .sc-mascot { width: 70px; } .sc-m1 { top: 84px; } .sc-tr { top: 1300px; } }
+body > *:not(.sc-deco) { position: relative; z-index: 1; }
+body > nav.fixed, body > header.fixed, body > .fixed { position: fixed; z-index: 50; }

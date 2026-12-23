@@ -42,8 +42,29 @@ a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
 .wrap{width:min(1180px, calc(100% - 32px)); margin:0 auto}
 </style>
+<style>
+body{position:relative}
+.sc-deco{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.sc-branch{position:absolute;width:min(360px,42vw);height:auto;filter:drop-shadow(0 8px 14px rgba(80,20,0,.25))}
+.sc-tl{left:-40px;top:52px}
+.sc-tr{right:-40px;top:760px;transform:scaleX(-1)}
+.sc-bl{left:-50px;bottom:260px;transform:rotate(-8deg)}
+.sc-br{right:-30px;bottom:40px;transform:scaleX(-1) rotate(-10deg);width:min(300px,36vw)}
+header,section,footer{position:relative;z-index:1}
+.peek{position:absolute;width:110px;height:auto;pointer-events:none;filter:drop-shadow(0 10px 14px rgba(40,10,0,.35));z-index:2}
+.bob{animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){.bob{animation:none}}
+@media (max-width:640px){.peek{width:76px}.sc-tr{top:1200px}}
+</style>
 </head>
 <body>
+<div class="sc-deco" aria-hidden="true">
+  <img class="sc-branch sc-tl" src="blossom-branch.svg" alt="">
+  <img class="sc-branch sc-tr" src="blossom-branch.svg" alt="">
+  <img class="sc-branch sc-bl" src="blossom-branch.svg" alt="">
+  <img class="sc-branch sc-br" src="blossom-branch.svg" alt="">
+</div>
 <header>
   <nav class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;flex-wrap:wrap">
     <a href="#top" style="display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.35rem;letter-spacing:-.02em">
@@ -148,12 +169,13 @@ img{max-width:100%;display:block}
 @media (max-width:520px){.steps{grid-template-columns:1fr}}
 </style>
 <section class="wrap" id="how">
-  <div class="panel">
+  <div class="panel" style="position:relative">
+    <img class="peek bob" src="mascot-tuna.png" alt="" style="top:-62px;right:34px">
     <h2>How I Build an App</h2>
     <p class="sub">From a real-life problem to the App Store. Small steps, lots of care.</p>
     <div class="steps">
       <div class="step"><div class="num">1</div><h3>Start with a real need</h3><p>Every app begins with something I struggle with myself, like remembering tasks, tracking glucose or staying on top of bills.</p></div>
-      <div class="step"><div class="num">2</div><h3>Design it warm</h3><p>I sketch the flow and design the UI in my graphic design style, with cozy characters and clear, calm screens. I design for iPhone Duo first, then regular iPhones.</p></div>
+      <div class="step"><div class="num">2</div><h3>Design it warm</h3><p>I sketch the flow and design the UI in my graphic design style, with cozy characters and clear, calm screens.</p></div>
       <div class="step"><div class="num">3</div><h3>Build in SwiftUI</h3><p>I build in Xcode with SwiftUI, working side by side with AI coding tools like Claude Code and Codex to move fast.</p></div>
       <div class="step"><div class="done"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h3>Ship &amp; keep improving</h3><p>I take it through App Review, then keep adding updates like iPhone Duo layouts, widgets and StoreKit 2 subscriptions.</p></div>
     </div>
@@ -177,6 +199,7 @@ img{max-width:100%;display:block}
 .app p.desc{margin:0 0 14px;color:var(--muted);font-weight:600;font-size:.98rem}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
 .tag{font-size:.78rem;font-weight:800;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid var(--panel-line);color:var(--text)}
+.duo-tag{background:var(--yellow)!important;color:#2a1404!important;border-color:transparent!important}
 .status{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:.85rem;color:#b9f5c4;margin-bottom:14px}
 .status::before{content:"";width:9px;height:9px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 4px rgba(74,222,128,.2)}
 .links{display:flex;flex-wrap:wrap;gap:8px}
@@ -187,8 +210,7 @@ img{max-width:100%;display:block}
 .shot.duo img{aspect-ratio:auto}
 @media (max-width:900px){.apps{grid-template-columns:1fr}.app.wide{grid-template-columns:1fr 170px}}
 @media (max-width:520px){.app,.app.wide{grid-template-columns:1fr}.shot{max-width:200px;margin:0 auto}}
-.apps{grid-template-columns:1fr!important}
-.app{grid-template-columns:1fr minmax(0,520px)!important;align-items:center}
+.app.wide{grid-template-columns:1fr minmax(0,500px)!important;align-items:center}
 .order{display:inline-block;margin-right:6px;font-size:.72rem;font-weight:900;padding:2px 8px;border-radius:999px;background:var(--orange);color:#fff;text-transform:uppercase;letter-spacing:.04em}
 .duo{margin:0;align-self:center}
 .duo-device{position:relative;aspect-ratio:1.42;border-radius:30px;padding:10px;background:linear-gradient(150deg,#ffd3a3 0%,#c06a30 30%,#4b2210 70%,#2a1206 100%);box-shadow:0 26px 50px rgba(0,0,0,.5),inset 0 0 0 2px rgba(255,230,200,.25)}
@@ -196,12 +218,12 @@ img{max-width:100%;display:block}
 .duo-device .hinge{position:absolute;top:10px;bottom:10px;left:50%;width:2px;transform:translateX(-50%);background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.28) 15%,rgba(255,255,255,.12) 50%,rgba(0,0,0,.28) 85%,rgba(0,0,0,0));pointer-events:none}
 .duo-device .cam{position:absolute;top:18px;right:20px;width:9px;height:9px;border-radius:50%;background:#0b0b0b;box-shadow:0 0 0 2px rgba(255,255,255,.08)}
 .duo figcaption{text-align:center;margin-top:10px;font-size:.82rem;font-weight:800;color:var(--muted-dark)}
-@media (max-width:900px){.app{grid-template-columns:1fr!important}.duo{max-width:560px;width:100%;margin:0 auto}}
+@media (max-width:900px){.app.wide{grid-template-columns:1fr!important}.duo{max-width:560px;width:100%;margin:0 auto}}
 @media (max-width:520px){.duo-device{border-radius:20px;padding:6px}.duo-device img{border-radius:15px}.duo-device .hinge{top:6px;bottom:6px}}
 </style>
 <section class="wrap" id="apps">
-  <div class="section-head">
-    <h2>My Apps</h2>
+  <div class="section-head" style="position:relative">
+    <h2>My Apps <img src="mascot-roll.png" alt="" class="bob" style="display:inline-block;width:64px;vertical-align:middle;margin-left:6px;filter:drop-shadow(0 8px 12px rgba(40,10,0,.35))"></h2>
     <p>In the order I built them, all live on the App Store</p>
   </div>
   <div class="apps">
@@ -210,55 +232,55 @@ img{max-width:100%;display:block}
       <div>
         <div class="app-top"><span class="badge"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwVNh_q2cuUDHH6VJYu4PJjAhS3JgwgQ9lE_lM7HZ8Fiytx_qSt93mdQxiylkxMP6T3hySE6UyUNvvwUrmtDNS6Q7QbJbD9WS0FC_pSqtW71J0botezQP2kF2X12DgwDJLhufBZUC_13lGV8zVRXCGyQjYAp3rRSbA1qdO2aUMDZF2Kj0xQY4mwuQEmb0DQqrbid5vpAf_4f4DNUDxQmXLRew9lveCy92VHCXTMTNhQwmWpPaymhGRzkjw12SvEnIqdG70YHps6Xg" alt="Neuro Venture app icon"></span><div><h3>Neuro Venture <span class="ver">v1.4</span></h3><p class="kicker"><span class="order">App 1</span> ADHD focus RPG</p></div></div>
         <p class="desc">Turns daily chores into RPG quests with pixel-art heroes, XP and gold, because for a neurodivergent mind, boring means forgotten.</p>
-        <div class="tags"><span class="tag">Gamification</span><span class="tag">WidgetKit</span><span class="tag">Live Activities</span><span class="tag">Core Data</span></div>
-        <div class="status">Version 1.4 live on the App Store · 1.5 coming soon</div>
+        <div class="tags"><span class="tag duo-tag">iPhone Duo coming in 1.5</span><span class="tag">Gamification</span><span class="tag">WidgetKit</span><span class="tag">Live Activities</span><span class="tag">Core Data</span></div>
+        <div class="status">Version 1.4 live · 1.5 in App Review</div>
         <div class="links"><a href="https://apps.apple.com/us/app/neuro-venture-adhd-focus/id6759033245">App Store ↗</a><a class="alt" href="Neuro-venture.html">Case study</a><a class="alt" href="Manual/neuro-venture/index.html">Manual</a></div>
       </div>
-      <figure class="duo"><div class="duo-device"><img src="neuro-venture-duo-home-unfolded.jpg" alt="Neuro Venture home screen unfolded on iPhone Duo" loading="lazy"><span class="hinge"></span><span class="cam"></span></div><figcaption>Designed for iPhone Duo first</figcaption></figure>
+      <div class="shot"><img src="neuro-venture-focus-timer.webp" alt="Neuro Venture focus timer screen" loading="lazy"></div>
     </article>
 
     <article class="app">
       <div>
         <div class="app-top"><span class="badge"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuClhaEo3NBswj9qygsheZjViOHJRhpvVWWZpFxykQ61MyWtfreGhyHz9ts5GsqeTV0CjY9niL36F-7aBadmcAXMvYMymriHbznQ5fQ6iD1DErOA7n8uXYUY0ux_ru6qK5furBJxk4OYbJ2lEppAuEQ9ALHu2VV0vEwlGKCLT95-m7SqAop03w9_dTxczTtn8QrAYoh6WyG43zOFCubrg5ypFi0F0yl5oSUPG8ac5PjqQqty3XgvQXygXfg9sLN69bGFO5G7ioK77wo" alt="Love Always AI app icon"></span><div><h3>Love Always AI <span class="ver">v1.6.1</span></h3><p class="kicker"><span class="order">App 2</span> AI companion who remembers</p></div></div>
         <p class="desc">A friend who's always there, with no judgment and no disappearing. It remembers your struggles, wins and goals, then listens and motivates.</p>
-        <div class="tags"><span class="tag">SwiftUI</span><span class="tag">Qwen</span><span class="tag">Supabase</span><span class="tag">iPhone Duo</span></div>
+        <div class="tags"><span class="tag duo-tag">Available on iPhone Duo</span><span class="tag">SwiftUI</span><span class="tag">Qwen</span><span class="tag">Supabase</span></div>
         <div class="status">Version 1.6.1 live on the App Store</div>
         <div class="links"><a href="https://apps.apple.com/us/app/love-always-ai/id6760535944">App Store ↗</a><a class="alt" href="Love-always.html">Case study</a><a class="alt" href="https://supahsushi.github.io/LoveAlwaysAI-web/index.html">Website ↗</a></div>
       </div>
-      <figure class="duo"><div class="duo-device"><img src="love-always-duo-chat-unfolded.jpg" alt="Love Always AI chat unfolded on iPhone Duo" loading="lazy"><span class="hinge"></span><span class="cam"></span></div><figcaption>Designed for iPhone Duo first</figcaption></figure>
+      <div class="shot"><img src="love-always-chat.webp" alt="Love Always AI chat screen" loading="lazy"></div>
     </article>
 
     <article class="app">
       <div>
         <div class="app-top"><span class="badge"><img src="glucomood-icon.png" alt="GlucoMood app icon"></span><div><h3>GlucoMood <span class="ver">v1.1</span></h3><p class="kicker"><span class="order">App 3</span> Diabetes &amp; wellness companion</p></div></div>
         <p class="desc">Glucose logging, movement motivation and supportive Mimi AI chats, all in one place. GlucoMood makes everyday health tracking feel visual, approachable and human, with persistent history, HealthKit activity, StoreKit 2 subscriptions and safety-minded AI support. Version 1.1 adds iPhone Duo layouts and a redesigned Glucose Journal.</p>
-        <div class="tags"><span class="tag">SwiftUI</span><span class="tag">HealthKit</span><span class="tag">AI companion</span><span class="tag">StoreKit 2</span><span class="tag">iPhone Duo</span></div>
+        <div class="tags"><span class="tag duo-tag">Available on iPhone Duo</span><span class="tag">SwiftUI</span><span class="tag">HealthKit</span><span class="tag">AI companion</span><span class="tag">StoreKit 2</span></div>
         <div class="status">Version 1.1 live on the App Store</div>
         <div class="links"><a href="https://apps.apple.com/us/app/glucomood/id6807535514">App Store ↗</a><a class="alt" href="glucomood.html">Case study</a><a class="alt" href="https://supahsushi.github.io/glucomood">Website ↗</a></div>
       </div>
-      <figure class="duo"><div class="duo-device"><img src="glucomood-duo-home-screen.webp" alt="GlucoMood home screen unfolded on iPhone Duo" loading="lazy"><span class="hinge"></span><span class="cam"></span></div><figcaption>Designed for iPhone Duo first</figcaption></figure>
+      <div class="shot"><img src="glucomood-home.webp" alt="GlucoMood home screen" loading="lazy"></div>
     </article>
 
     <article class="app">
       <div>
         <div class="app-top"><span class="badge"><img src="itadaki-icon-small.png" alt="Itadaki Task app icon"></span><div><h3>Itadaki Task <span class="ver">v1.1</span></h3><p class="kicker"><span class="order">App 4</span> A to-do list for sushi lovers</p></div></div>
         <p class="desc">Every task becomes a sushi order. Finish your work to feed a customer, earn badges and meet characters at a cozy sushi counter.</p>
-        <div class="tags"><span class="tag">SwiftUI</span><span class="tag">Gamified tasks</span><span class="tag">StoreKit</span></div>
+        <div class="tags"><span class="tag duo-tag">Available on iPhone Duo</span><span class="tag">SwiftUI</span><span class="tag">Gamified tasks</span><span class="tag">StoreKit</span></div>
         <div class="status">Version 1.1 live on the App Store</div>
         <div class="links"><a href="https://apps.apple.com/us/app/itadaki-task/id6816896264">App Store ↗</a><a class="alt" href="Itadaki-task.html">Case study</a><a class="alt" href="https://supahsushi.github.io/itadaki-task-website/">Website ↗</a></div>
       </div>
-      <figure class="duo"><div class="duo-device"><img src="itadaki-duo-todo-list.webp" alt="Itadaki Task order list unfolded on iPhone Duo" loading="lazy"><span class="hinge"></span><span class="cam"></span></div><figcaption>Designed for iPhone Duo first</figcaption></figure>
+      <div class="shot"><img src="itadaki-todo-list.webp" alt="Itadaki Task order list screen" loading="lazy"></div>
     </article>
 
-    <article class="app">
+    <article class="app wide">
       <div>
         <div class="app-top"><span class="badge"><img src="bento-icon.png" alt="Bento app icon"></span><div><h3>Bento <span class="ver">v1.3</span></h3><p class="kicker"><span class="order">App 5</span> Bill organizer</p></div></div>
         <p class="desc">Every bill and subscription packed into a red lacquer bento box, each with its own little Sushi Champloo friend. No accounts, ads or tracking.</p>
-        <div class="tags"><span class="tag">SwiftUI</span><span class="tag">SwiftData</span><span class="tag">Widgets</span><span class="tag">iCloud sync</span></div>
+        <div class="tags"><span class="tag duo-tag">Available on iPhone Duo</span><span class="tag">SwiftUI</span><span class="tag">SwiftData</span><span class="tag">Widgets</span><span class="tag">iCloud sync</span></div>
         <div class="status">Version 1.3 live on the App Store</div>
         <div class="links"><a href="https://apps.apple.com/us/app/bento-bill-organizer/id6840506531">App Store ↗</a><a class="alt" href="bento.html">Case study</a><a class="alt" href="https://supahsushi.github.io/bento/">Website ↗</a></div>
       </div>
-      <figure class="duo"><div class="duo-device"><img src="bento-home-unfolded.jpg" alt="Bento home screen unfolded on iPhone Duo" loading="lazy"><span class="hinge"></span><span class="cam"></span></div><figcaption>Designed for iPhone Duo first</figcaption></figure>
+      <figure class="duo"><div class="duo-device"><img src="bento-home-unfolded.jpg" alt="Bento home screen unfolded on iPhone Duo" loading="lazy"><span class="hinge"></span><span class="cam"></span></div><figcaption>Built for iPhone Duo first</figcaption></figure>
     </article>
 
   </div>
@@ -276,7 +298,8 @@ h4.mini{margin:0 0 10px;color:var(--gold);font-size:1.15rem;font-weight:900}
 @media (max-width:860px){.about{grid-template-columns:1fr}}
 </style>
 <section class="wrap" id="about">
-  <div class="panel">
+  <div class="panel" style="position:relative">
+    <img class="peek bob" src="mascot-octopus.png" alt="" style="top:-54px;left:40px">
     <h2>Hi, I'm Jen</h2>
     <p class="sub">iOS developer and designer in Southern California</p>
     <div class="about">
@@ -322,6 +345,7 @@ footer small{display:block;margin-top:28px;color:var(--muted);font-weight:700}
 </section>
 
 <footer class="wrap">
+  <img src="mascot-scallop.png" alt="" class="bob" style="width:96px;margin:0 auto 8px;filter:drop-shadow(0 10px 14px rgba(40,10,0,.35))">
   <h2>Let's build something<br>warm together.</h2>
   <div class="btns">
     <a class="btn" href="mailto:bentulj4@gmail.com">Email me</a>

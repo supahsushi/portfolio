@@ -12,21 +12,21 @@ tailwind.config = {
   theme: {
     extend: {
       colors: {
-        background: "#1b1109",
-        primary: "#ffb68c",
-        secondary: "#f8bd41",
-        "primary-container": "#f07820",
-        "on-primary-container": "#552300",
-        "surface-primary": "#221508",
-        "surface-container-low": "#241911",
-        "surface-container-lowest": "#160c05",
-        "surface-container-highest": "#3f3228",
-        "surface-interactive": "#311f10",
-        "on-surface": "#f4ded0",
-        "on-surface-variant": "#dec1b1",
-        "text-muted": "#b09070",
-        "border-low": "#4a3120",
-        "border-high": "#5a3d28"
+        background: "#ff7a32",
+        primary: "#ffd23f",
+        secondary: "#ffb52e",
+        "primary-container": "#f26a2e",
+        "on-primary-container": "#ffffff",
+        "surface-primary": "#24140e",
+        "surface-container-low": "#2a170f",
+        "surface-container-lowest": "#1a0d08",
+        "surface-container-highest": "#45291c",
+        "surface-interactive": "#3a2218",
+        "on-surface": "#fff8f1",
+        "on-surface-variant": "#fff1e6",
+        "text-muted": "#ffe3cf",
+        "border-low": "#6b3a22",
+        "border-high": "#8a4c2c"
       },
       spacing: {
         "margin-page": "clamp(2rem, 8vw, 6rem)",
@@ -37,13 +37,13 @@ tailwind.config = {
         "stack-md": "24px"
       },
       fontFamily: {
-        "headline-lg": ["Cabinet Grotesk"],
-        "headline-lg-mobile": ["Cabinet Grotesk"],
-        "section-header": ["Cabinet Grotesk"],
-        "body-base": ["Hanken Grotesk"],
-        "lead-text": ["Hanken Grotesk"],
-        "label-sm": ["Hanken Grotesk"],
-        "editorial-serif": ["Instrument Serif"]
+        "headline-lg": ["Nunito", "ui-rounded", "-apple-system", "sans-serif"],
+        "headline-lg-mobile": ["Nunito", "ui-rounded", "-apple-system", "sans-serif"],
+        "section-header": ["Nunito", "ui-rounded", "-apple-system", "sans-serif"],
+        "body-base": ["Nunito", "ui-rounded", "-apple-system", "sans-serif"],
+        "lead-text": ["Nunito", "ui-rounded", "-apple-system", "sans-serif"],
+        "label-sm": ["Nunito", "ui-rounded", "-apple-system", "sans-serif"],
+        "editorial-serif": ["Nunito", "ui-rounded", "-apple-system", "sans-serif"]
       },
       fontSize: {
         "headline-lg": ["80px", {"lineHeight": "1.1", "fontWeight": "700"}],
@@ -64,8 +64,18 @@ body{background:#1b1109;color:#f4ded0;-webkit-font-smoothing:antialiased}
 .phone-frame{aspect-ratio:9/19;background:#3f3228;border:8px solid #311f10;border-radius:3rem;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.35)}
 .phone-frame img{width:100%;height:100%;object-fit:cover;object-position:center bottom}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
+<link href="case-theme.css" rel="stylesheet">
 </head>
 <body class="font-body-base bg-background selection:bg-primary/30 selection:text-primary">
+<div class="sc-deco" aria-hidden="true">
+<img class="sc-branch sc-tl" src="blossom-branch.svg" alt="">
+<img class="sc-branch sc-tr" src="blossom-branch.svg" alt="">
+<img class="sc-branch sc-bl" src="blossom-branch.svg" alt="">
+<img class="sc-mascot sc-m1 sc-bob" src="mascot-tuna.png" alt="">
+<img class="sc-mascot sc-m2 sc-bob" src="mascot-octopus.png" alt="">
+</div>
+
 <div class="grain-overlay"></div>
 <nav class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-page py-4 bg-background/80 backdrop-blur-md border-b border-border-low">
 <a href="index.html" class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-on-surface hover:text-primary transition-colors">Itadaki Task</a>
