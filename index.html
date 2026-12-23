@@ -1,601 +1,334 @@
-<!DOCTYPE html><html class="dark" lang="en" style=""><head>
-<meta charset="utf-8">
-<meta content="width=device-width, initial-scale=1.0" name="viewport">
-<title>Jennifer Bentulan | iOS Developer Portfolio</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Cabinet+Grotesk:wght@400;700;800&amp;family=Hanken+Grotesk:wght@400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
-<style>body {
-    background-color: #1b1109;
-    color: #f0e6d8;
-    overflow-x: hidden
-    }
-.grain {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 9999;
-    opacity: 0.03;
-    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuAQQ42lIykhOMQsj2ZmHY5RFzC-EiKnKL5i0WUsfD7eHdZw2rmw1M4Zjv_M2bQQwR37pMaVM_uujQ6lcDwpdpcUqtMlV8quAQhTC53stcRPNWpzV6n9tE99zbh_QKo3fU-HoAjJyc9jNVVyaz9kzNJ4ujwAIzpIg_Uc7EPCEPFDbu6TVDTOEJ7s6TQZHFurojWgrZtxk9sXxFUKSfg-1-WIr73D22oAeduJjPnmRcQmwnKTZAliCwABH18KfMVqUyjlDih0_QfzYfc)
-    }
-.material-symbols-outlined {
-    font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
-    vertical-align: middle
-    }
-.glass-card {
-    backdrop-filter: blur(12px);
-    background: rgba(34, 21, 8, 0.7)
-    }
-.border-figma {
-    border: 1px solid #4a3120
-    }
-@keyframes pulse-dot {
-    0%, 100% {
-        opacity: 1;
-        transform: scale(1);
-        } 50% {
-        opacity: 0.5;
-        transform: scale(1.2);
-        }
-    }
-.live-dot {
-    animation: pulse-dot 2s infinite ease-in-out
-    }
-.text-balance {
-    text-wrap: balance;
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jen B. | iOS Developer</title>
+<meta name="description" content="Jen B. is an indie iOS developer and designer building warm, AI-powered SwiftUI apps under Sushi Champloo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: light dark;
+  --orange:#f26a2e; --orange-hot:#ff4d1a; --orange-deep:#c93d0e;
+  --yellow:#ffd23f; --gold:#ffb52e;
+  --bg:#ff7a32; --bg2:#e8461a;
+  --panel:#24140e; --panel2:#2f1b13; --panel-line:rgba(255,170,110,.22);
+  --text:#fff8f1; --muted:#f6d6c2; --muted-dark:#d9b39d;
+  --chip:rgba(255,255,255,.14); --chip-line:rgba(255,255,255,.32);
+  --shadow:0 22px 50px rgba(70,18,0,.35);
+  --font:"Nunito", ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#d8521c; --bg2:#8f2a08;
+    --panel:#1a0d08; --panel2:#24130c;
+  }
+}
+:root[data-theme="dark"]{ --bg:#d8521c; --bg2:#8f2a08; --panel:#1a0d08; --panel2:#24130c; }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; font-family:var(--font); color:var(--text); line-height:1.5;
+  background:
+    radial-gradient(circle at 18% 8%, rgba(255,214,90,.45), transparent 38%),
+    radial-gradient(circle at 85% 30%, rgba(255,120,40,.5), transparent 40%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+  background-attachment: fixed;
+  min-height:100vh; overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{width:min(1180px, calc(100% - 32px)); margin:0 auto}
+</style>
+</head>
+<body>
+<header>
+  <nav class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;flex-wrap:wrap">
+    <a href="#top" style="display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.35rem;letter-spacing:-.02em">
+      <span style="display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#fff;color:#f26a2e;font-size:1.1rem;box-shadow:0 6px 16px rgba(80,20,0,.25)">J</span>
+      Jen B.
+    </a>
+    <div style="display:flex;gap:6px 18px;flex-wrap:wrap;align-items:center;font-weight:800;font-size:.95rem">
+      <a href="#apps">Apps</a>
+      <a href="#how">How I Build</a>
+      <a href="#about">About</a>
+      <a href="https://supahsushi.github.io/ai-art-portfolio/">AI Portfolio</a>
+      <a href="JenB-iOS-Developer-Updated.pdf" style="background:#fff;color:#c93d0e;padding:8px 18px;border-radius:999px;box-shadow:0 6px 16px rgba(80,20,0,.25)">Resume</a>
+    </div>
+  </nav>
+</header>
+
+<style>
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:28px;align-items:center;padding:24px 0 40px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:.9rem;background:var(--chip);border:1px solid var(--chip-line);padding:6px 14px;border-radius:999px}
+.hero h1{font-size:clamp(3rem,9vw,6.2rem);line-height:.9;letter-spacing:-.045em;margin:18px 0 14px;font-weight:900;text-shadow:0 6px 0 rgba(120,30,0,.18)}
+.tagline{color:var(--yellow);font-weight:900;font-size:clamp(1.2rem,2.6vw,1.6rem);line-height:1.2;margin:0 0 12px}
+.lead{font-size:1.08rem;color:var(--muted);margin:0 0 22px;max-width:560px;font-weight:700}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px}
+.tile{background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.06));border:1px solid var(--chip-line);border-radius:20px;padding:14px 8px;text-align:center;font-weight:800;font-size:.9rem;line-height:1.2}
+.tile svg{width:34px;height:34px;margin:0 auto 8px;display:block}
+.tile b{display:block;font-size:1.5rem;font-weight:900;margin-bottom:2px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:900;padding:13px 22px;border-radius:999px;background:#fff;color:#c93d0e;box-shadow:var(--shadow)}
+.btn.ghost{background:transparent;color:#fff;border:2px solid #fff;box-shadow:none}
+.stage{position:relative;display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center}
+.phones{position:relative;height:520px}
+.phone{position:absolute;width:210px;border-radius:38px;padding:8px;background:linear-gradient(160deg,#ffcf9a,#b8642c 40%,#5b2a10);box-shadow:0 30px 60px rgba(60,14,0,.45)}
+.phone img{border-radius:31px;width:100%;aspect-ratio:9/19.5;object-fit:cover;object-position:top}
+.p1{left:0;top:70px;transform:rotate(-9deg)}
+.p2{left:120px;top:0;z-index:2;width:228px}
+.p3{left:250px;top:80px;transform:rotate(8deg)}
+.callouts{display:flex;flex-direction:column;gap:16px;max-width:190px}
+.callout{display:grid;grid-template-columns:40px 1fr;gap:10px;align-items:start}
+.ring{width:40px;height:40px;border-radius:50%;border:2px solid var(--yellow);display:grid;place-items:center;color:var(--yellow)}
+.ring svg{width:20px;height:20px}
+.callout h3{margin:0;color:var(--yellow);font-size:1.05rem;line-height:1.1;font-weight:900}
+.callout p{margin:2px 0 0;font-size:.86rem;line-height:1.3;color:var(--text);font-weight:700}
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr}
+  .stage{grid-template-columns:1fr}
+  .callouts{max-width:none;display:grid;grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  .tiles{grid-template-columns:repeat(2,1fr)}
+  .phones{height:400px}
+  .phone{width:150px;border-radius:28px;padding:6px}
+  .phone img{border-radius:23px}
+  .p2{width:165px;left:calc(50% - 82px)}
+  .p1{left:0}
+  .p3{left:auto;right:0}
+  .callouts{grid-template-columns:1fr}
 }
 </style>
-<script id="tailwind-config">
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    "colors": {
-                        "on-error": "#690005",
-                        "secondary-container": "#bb8800",
-                        "secondary-fixed-dim": "#f8bd41",
-                        "outline": "#a68b7d",
-                        "on-primary-fixed": "#321200",
-                        "tertiary-fixed": "#ffdcbc",
-                        "on-primary": "#532200",
-                        "tertiary-container": "#b49474",
-                        "surface-primary": "#221508",
-                        "inverse-primary": "#9a4600",
-                        "surface-container-highest": "#3f3228",
-                        "on-secondary-fixed-variant": "#5d4200",
-                        "inverse-surface": "#f4ded0",
-                        "text-main": "#f0e6d8",
-                        "on-tertiary-container": "#432d15",
-                        "inverse-on-surface": "#3b2e24",
-                        "error-container": "#93000a",
-                        "on-error-container": "#ffdad6",
-                        "surface-container": "#291d14",
-                        "on-tertiary-fixed": "#2a1703",
-                        "primary-fixed-dim": "#ffb68c",
-                        "tertiary": "#e4c09d",
-                        "on-surface": "#f4ded0",
-                        "primary": "#ffb68c",
-                        "error": "#ffb4ab",
-                        "border-low": "#4a3120",
-                        "tertiary-fixed-dim": "#e4c09d",
-                        "surface-variant": "#3f3228",
-                        "secondary-fixed": "#ffdea5",
-                        "border-high": "#5a3d28",
-                        "on-surface-variant": "#dec1b1",
-                        "background": "#1b1109",
-                        "surface-tint": "#ffb68c",
-                        "on-secondary-fixed": "#271900",
-                        "secondary": "#f8bd41",
-                        "outline-variant": "#574237",
-                        "on-secondary-container": "#382700",
-                        "surface-container-low": "#241911",
-                        "on-tertiary": "#422c13",
-                        "on-secondary": "#412d00",
-                        "text-muted": "#b09070",
-                        "primary-fixed": "#ffdbc9",
-                        "on-background": "#f4ded0",
-                        "surface": "#1b1109",
-                        "surface-container-lowest": "#160c05",
-                        "surface-bright": "#44372d",
-                        "surface-interactive": "#311f10",
-                        "on-primary-container": "#552300",
-                        "primary-container": "#f07820",
-                        "surface-secondary": "#2a1c0f",
-                        "surface-dim": "#1b1109",
-                        "on-tertiary-fixed-variant": "#5b4227",
-                        "on-primary-fixed-variant": "#753400",
-                        "surface-container-high": "#34281e"
-                    },
-                    "borderRadius": {
-                        "DEFAULT": "0.25rem",
-                        "lg": "0.5rem",
-                        "xl": "0.75rem",
-                        "full": "9999px"
-                    },
-                    "spacing": {
-                        "stack-md": "24px",
-                        "gutter": "24px",
-                        "stack-lg": "48px",
-                        "container-default": "960px",
-                        "container-wide": "1200px",
-                        "base": "4px",
-                        "margin-page": "clamp(2rem, 8vw, 6rem)",
-                        "stack-sm": "12px"
-                    },
-                    "fontFamily": {
-                        "section-header": ["Cabinet Grotesk"],
-                        "hero-display": ["Cabinet Grotesk"],
-                        "editorial-serif": ["Instrument Serif"],
-                        "lead-text": ["Hanken Grotesk"],
-                        "caption-xs": ["Hanken Grotesk"],
-                        "body-base": ["Hanken Grotesk"],
-                        "headline-lg-mobile": ["Cabinet Grotesk"],
-                        "headline-lg": ["Cabinet Grotesk"],
-                        "label-sm": ["Hanken Grotesk"]
-                    },
-                    "fontSize": {
-                        "section-header": ["40px", {"lineHeight": "1.2", "fontWeight": "700"}],
-                        "hero-display": ["128px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "800"}],
-                        "editorial-serif": ["32px", {"lineHeight": "1.3", "fontWeight": "400"}],
-                        "lead-text": ["20px", {"lineHeight": "1.6", "fontWeight": "400"}],
-                        "caption-xs": ["12px", {"lineHeight": "1.4", "fontWeight": "500"}],
-                        "body-base": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
-                        "headline-lg-mobile": ["48px", {"lineHeight": "1.2", "fontWeight": "700"}],
-                        "headline-lg": ["80px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
-                        "label-sm": ["14px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}]
-                    }
-                },
-            },
-        }
-    </script>
-</head>
-<body class="font-body-base bg-background text-text-main selection:bg-primary-container selection:text-on-primary-container">
-<div class="grain"></div>
-<!-- TopNavBar -->
-<nav class="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-md border-b border-low">
-<div class="flex items-center h-16 px-gutter max-w-container-wide mx-auto justify-end gap-8">
+<section class="wrap hero" id="top">
+  <div>
+    <span class="eyebrow">🍣 Sushi Champloo · Indie iOS Developer</span>
+    <h1>Jen B.<br>iOS Apps</h1>
+    <p class="tagline">Building from a very personal place.<br>Warm apps for real life.</p>
+    <p class="lead">I design and build AI-powered SwiftUI apps shaped by living with ADHD and diabetes. Apps that feel kind, cute and genuinely helpful, never cold or robotic.</p>
+    <div class="tiles">
+      <div class="tile"><b>5</b>Apps live on the App Store</div>
+      <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6"/><path d="M8 6l-6 6 6 6"/></svg>SwiftUI &amp; Swift</div>
+      <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17l.8 2.2L22 20l-2.2.8L19 23l-.8-2.2L16 20l2.2-.8z"/></svg>AI-powered experiences</div>
+      <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="9" height="16" rx="2"/><rect x="13" y="4" width="9" height="16" rx="2"/></svg>iPhone Duo ready</div>
+    </div>
+    <div class="btns">
+      <a class="btn" href="#apps">See my apps →</a>
+      <a class="btn ghost" href="JenB-iOS-Developer-Updated.pdf">Download resume</a>
+    </div>
+  </div>
+  <div class="stage">
+    <div class="phones" aria-hidden="true">
+      <div class="phone p1"><img src="itadaki-todo-list.webp" alt=""></div>
+      <div class="phone p2"><img src="glucomood-home.webp" alt=""></div>
+      <div class="phone p3"><img src="neuro-venture-focus-timer.webp" alt=""></div>
+    </div>
+    <div class="callouts">
+      <div class="callout"><span class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5s1.3 2 3.5 2 3.5-2 3.5-2"/><path d="M9 9.5h.01M15 9.5h.01"/></svg></span><div><h3>ADHD-Friendly</h3><p>Visible rewards and gentle nudges that keep you going.</p></div></div>
+      <div class="callout"><span class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></svg></span><div><h3>Human AI</h3><p>Companions that remember, listen and encourage.</p></div></div>
+      <div class="callout"><span class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7S6 9.5 6 14a6 6 0 0 0 12 0c0-4.5-6-11.3-6-11.3z"/></svg></span><div><h3>Health, Kindly</h3><p>Glucose, movement and mood in one warm place.</p></div></div>
+      <div class="callout"><span class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></span><div><h3>Cute &amp; Cozy</h3><p>Original Sushi Champloo characters in every app.</p></div></div>
+    </div>
+  </div>
+</section>
 
-<div class="hidden md:flex gap-stack-md items-center">
+<style>
+.panel{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--panel-line);border-radius:34px;padding:clamp(22px,4vw,40px);box-shadow:var(--shadow);margin-bottom:28px}
+.panel h2{margin:0;font-size:clamp(1.9rem,4.4vw,2.8rem);font-weight:900;letter-spacing:-.03em;line-height:1.05}
+.panel .sub{margin:6px 0 24px;color:var(--muted-dark);font-weight:700;font-size:1.05rem}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.step{background:rgba(255,255,255,.04);border:1px solid var(--panel-line);border-radius:24px;padding:20px}
+.num{width:42px;height:42px;border-radius:50%;background:var(--yellow);color:#2a1404;display:grid;place-items:center;font-weight:900;font-size:1.25rem;margin-bottom:12px}
+.step h3{margin:0 0 6px;color:var(--gold);font-size:1.2rem;font-weight:900;line-height:1.15}
+.step p{margin:0;color:var(--muted);font-size:.96rem;font-weight:600}
+.done{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--orange);margin-bottom:12px}
+@media (max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="wrap" id="how">
+  <div class="panel">
+    <h2>How I Build an App</h2>
+    <p class="sub">From a real-life problem to the App Store. Small steps, lots of care.</p>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h3>Start with a real need</h3><p>Every app begins with something I struggle with myself, like remembering tasks, tracking glucose or staying on top of bills.</p></div>
+      <div class="step"><div class="num">2</div><h3>Design it warm</h3><p>I sketch the flow and design the UI in my graphic design style, with cozy characters and clear, calm screens. I design for iPhone Duo first, then regular iPhones.</p></div>
+      <div class="step"><div class="num">3</div><h3>Build in SwiftUI</h3><p>I build in Xcode with SwiftUI, working side by side with AI coding tools like Claude Code and Codex to move fast.</p></div>
+      <div class="step"><div class="done"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h3>Ship &amp; keep improving</h3><p>I take it through App Review, then keep adding updates like iPhone Duo layouts, widgets and StoreKit 2 subscriptions.</p></div>
+    </div>
+  </div>
+</section>
 
-<a class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant hover:text-text-main transition-colors" href="index.html">HOME</a>
-<a class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant hover:text-text-main transition-colors" href="Love-always.html">LOVE ALWAYS AI</a>
-<a class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant hover:text-text-main transition-colors" href="Neuro-venture.html">NEURO VENTURE</a>
-<a class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant hover:text-text-main transition-colors" href="Itadaki-task.html">ITADAKI TASK</a>
-<a class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant hover:text-text-main transition-colors" href="glucomood.html">GLUCOMOOD</a>
-<a class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant hover:text-text-main transition-colors" href="bento.html">BENTO</a>
+<style>
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:14px 0 18px}
+.section-head h2{margin:0;font-size:clamp(2.2rem,5.4vw,3.6rem);font-weight:900;letter-spacing:-.04em;line-height:.95;text-shadow:0 5px 0 rgba(120,30,0,.18)}
+.section-head p{margin:0;color:var(--yellow);font-weight:900;font-size:1.15rem}
+.apps{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:28px}
+.app{display:grid;grid-template-columns:1fr 170px;gap:18px;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--panel-line);border-radius:30px;padding:24px;box-shadow:var(--shadow);overflow:hidden;position:relative}
+.app.wide{grid-column:1/-1;grid-template-columns:1fr 230px}
+.app-top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.badge{width:64px;height:64px;flex:none;border-radius:22%;overflow:hidden;background:var(--orange);display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.4);border:2px solid rgba(255,210,160,.35)}
+.badge svg{width:24px;height:24px}
+.badge img{width:100%;height:100%;object-fit:cover}
+.app h3{margin:0;color:var(--gold);font-size:1.45rem;font-weight:900;line-height:1.05}
+.ver{display:inline-block;vertical-align:middle;margin-left:6px;font-size:.78rem;font-weight:900;padding:3px 9px;border-radius:999px;background:var(--yellow);color:#2a1404;letter-spacing:0}
+.app .kicker{margin:2px 0 0;font-size:.85rem;font-weight:800;color:var(--muted-dark)}
+.app p.desc{margin:0 0 14px;color:var(--muted);font-weight:600;font-size:.98rem}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.tag{font-size:.78rem;font-weight:800;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid var(--panel-line);color:var(--text)}
+.status{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:.85rem;color:#b9f5c4;margin-bottom:14px}
+.status::before{content:"";width:9px;height:9px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 4px rgba(74,222,128,.2)}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a{font-weight:900;font-size:.88rem;padding:9px 15px;border-radius:999px;background:var(--orange);color:#fff}
+.links a.alt{background:transparent;border:1.5px solid var(--panel-line);color:var(--text)}
+.shot{align-self:center;border-radius:28px;padding:6px;background:linear-gradient(160deg,#ffcf9a,#9c5022 50%,#3e1b09);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.shot img{border-radius:23px;width:100%;aspect-ratio:9/19.5;object-fit:cover;object-position:top}
+.shot.duo img{aspect-ratio:auto}
+@media (max-width:900px){.apps{grid-template-columns:1fr}.app.wide{grid-template-columns:1fr 170px}}
+@media (max-width:520px){.app,.app.wide{grid-template-columns:1fr}.shot{max-width:200px;margin:0 auto}}
+.apps{grid-template-columns:1fr!important}
+.app{grid-template-columns:1fr minmax(0,520px)!important;align-items:center}
+.order{display:inline-block;margin-right:6px;font-size:.72rem;font-weight:900;padding:2px 8px;border-radius:999px;background:var(--orange);color:#fff;text-transform:uppercase;letter-spacing:.04em}
+.duo{margin:0;align-self:center}
+.duo-device{position:relative;aspect-ratio:1.42;border-radius:30px;padding:10px;background:linear-gradient(150deg,#ffd3a3 0%,#c06a30 30%,#4b2210 70%,#2a1206 100%);box-shadow:0 26px 50px rgba(0,0,0,.5),inset 0 0 0 2px rgba(255,230,200,.25)}
+.duo-device img{width:100%;height:100%;object-fit:cover;border-radius:22px;background:#000}
+.duo-device .hinge{position:absolute;top:10px;bottom:10px;left:50%;width:2px;transform:translateX(-50%);background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.28) 15%,rgba(255,255,255,.12) 50%,rgba(0,0,0,.28) 85%,rgba(0,0,0,0));pointer-events:none}
+.duo-device .cam{position:absolute;top:18px;right:20px;width:9px;height:9px;border-radius:50%;background:#0b0b0b;box-shadow:0 0 0 2px rgba(255,255,255,.08)}
+.duo figcaption{text-align:center;margin-top:10px;font-size:.82rem;font-weight:800;color:var(--muted-dark)}
+@media (max-width:900px){.app{grid-template-columns:1fr!important}.duo{max-width:560px;width:100%;margin:0 auto}}
+@media (max-width:520px){.duo-device{border-radius:20px;padding:6px}.duo-device img{border-radius:15px}.duo-device .hinge{top:6px;bottom:6px}}
+</style>
+<section class="wrap" id="apps">
+  <div class="section-head">
+    <h2>My Apps</h2>
+    <p>In the order I built them, all live on the App Store</p>
+  </div>
+  <div class="apps">
 
-</div>
-<a href="JenB-iOS-Developer-Updated.pdf" class="bg-primary-container text-on-primary-container px-6 py-2 rounded-full font-label-sm text-label-sm uppercase tracking-wider active:scale-95 duration-150 ease-in-out flex items-center justify-center">RESUME</a>
-</div>
-</nav>
-<main class="pt-32">
-<!-- Combined Introduction & About Section -->
-<section class="max-w-container-wide mx-auto px-margin-page mb-32" id="about">
-<!-- Hero Row -->
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-center mb-32">
-<div class="lg:col-span-9 z-10">
-<h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg mb-8 leading-none">
-                Building from a <span class="font-editorial-serif italic font-normal text-secondary">very personal</span> place.
-            </h1>
-<p class="font-label-sm text-label-sm text-primary uppercase tracking-[0.2em] mb-4">IOS DEVELOPER &amp; CRAFTSMAN</p>
-<p class="font-editorial-serif text-editorial-serif max-w-2xl text-on-surface-variant mb-8">
-                AI-powered iOS apps through a neurodivergent mind. Focusing on <span class="italic">empathy</span>, <span class="italic">utility</span>, and <span class="italic">hyper-detailed execution</span>.
-            </p>
-<div class="flex gap-12">
-<div class="flex flex-col">
-<span class="font-hero-display text-4xl text-secondary">5</span>
-<span class="font-label-sm text-label-sm uppercase text-text-muted">Apps Live</span>
-</div>
-<div class="flex flex-col">
-<span class="font-hero-display text-4xl text-secondary">∞</span>
-<span class="font-label-sm text-label-sm uppercase text-text-muted">Caffeine</span>
-</div>
-</div>
-</div>
-</div>
-<!-- Narrative Row -->
-<div class="max-w-container-default mx-auto mb-32">
-<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
-<div class="md:col-span-3">
-<h2 class="font-editorial-serif text-editorial-serif text-primary sticky top-24">The Story</h2>
-</div>
-<div class="md:col-span-6 space-y-8">
-<p class="font-lead-text text-lead-text text-on-surface leading-relaxed text-balance">I’m Jen Bentulan, you may call me Jen, I'm an iOS developer based in Southern California who builds apps from a very personal place. A lot of what I create comes from real life from living with ADHD, dealing with diabetes, and paying attention to the little things that make apps feel either overwhelming or genuinely helpful. That lived experience shapes the way I think about design, flow, and emotional tone, especially in the kinds of apps I’m drawn to build.</p>
-<p class="font-lead-text text-lead-text text-on-surface leading-relaxed text-balance">
-                    I spend a lot of my late nights coding, designing, and figuring out how to make apps feel more human. I’m especially interested in AI-powered experiences, supportive tools, and interfaces that feel warm, thoughtful, and easy to connect with instead of cold or robotic. I care a lot about creating products that are not only functional, but also feel like they understand the person using them.
-                </p>
-<p class="font-lead-text text-lead-text text-on-surface leading-relaxed text-balance border-l-2 border-primary pl-8 py-4 bg-surface-primary/50 italic">
-                    Outside of coding, I’m into anime, paranormal content, walking, hiking, pickleball, and video games. I like having a mix of creativity, curiosity, and movement in my life, and I think all of that ends up influencing the way I build too.
-                </p>
-</div>
-<div class="md:col-span-3 relative md:justify-self-end w-full max-w-[220px] md:max-w-none">
-<div class="aspect-[0.79] w-full rounded-xl overflow-hidden border border-low group shadow-2xl bg-surface-container">
-<img alt="Jennifer Bentulan portrait" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDS6QkD8U-Nibthuey_RSKnd1zDZeiAo6pNxYgphHGR4tk72zuJr6mf1yYSbLyzMVLYyOVTHXccbfrp2ZZnCJ7HG28PLRABLo-xprGJgXhbxvcHcfNbANGmhsANgqkqE9DGzKc_wdsnLnWRMMLIKJQ8N9-ljqd5NqRKkTaW-fOf9vefL_GhFoD_gDQY59qhvS6pR_8qZHEnRJVRv7-P2rLhvMYIh8UVweZt5XHXsT7xXdYRrf1r5oOUtXmNsmEcYRjt07pm5rvmoUg">
-<div class="absolute inset-0 bg-gradient-to-t from-surface/80 to-transparent opacity-40"></div>
-</div>
-</div>
-</div>
-</div>
-<!-- Creative Fuel Row -->
-<div class="max-w-container-wide mx-auto">
-<div class="mb-12 flex justify-between items-end border-b border-low pb-4">
-<h3 class="font-section-header text-section-header">Creative Fuel</h3>
-<p class="font-label-sm text-label-sm text-text-muted">INTERESTS &amp; HOBBIES</p>
-</div>
-<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-<div class="bg-surface-primary p-8 rounded-xl border border-low hover:border-primary transition-all duration-300 group flex flex-col justify-between aspect-square">
-<span class="material-symbols-outlined text-primary text-4xl group-hover:scale-110 transition-transform">animation</span>
-<div>
-<h4 class="font-section-header text-lead-text mb-2">Anime</h4>
-<p class="font-caption-xs text-caption-xs text-on-surface-variant">Narrative depth and visual storytelling.</p>
-</div>
-</div>
-<div class="bg-surface-primary p-8 rounded-xl border border-low hover:border-primary transition-all duration-300 group flex flex-col justify-between aspect-square">
-<span class="material-symbols-outlined text-primary text-4xl group-hover:scale-110 transition-transform">host</span>
-<div>
-<h4 class="font-section-header text-lead-text mb-2">Paranormal</h4>
-<p class="font-caption-xs text-caption-xs text-on-surface-variant">The mystery of the unknown.</p>
-</div>
-</div>
-<div class="bg-surface-primary p-8 rounded-xl border border-low hover:border-primary transition-all duration-300 group flex flex-col justify-between aspect-square">
-<span class="material-symbols-outlined text-primary text-4xl group-hover:scale-110 transition-transform">hiking</span>
-<div>
-<h4 class="font-section-header text-lead-text mb-2">Walking/Hiking</h4>
-<p class="font-caption-xs text-caption-xs text-on-surface-variant">Finding rhythm in Southern California nature.</p>
-</div>
-</div>
-<div class="bg-surface-primary p-8 rounded-xl border border-low hover:border-primary transition-all duration-300 group flex flex-col justify-between aspect-square">
-<span class="material-symbols-outlined text-primary text-4xl group-hover:scale-110 transition-transform">sports_tennis</span>
-<div>
-<h4 class="font-section-header text-lead-text mb-2">Pickleball</h4>
-<p class="font-caption-xs text-caption-xs text-on-surface-variant">Fast-paced strategy and community.</p>
-</div>
-</div>
-<div class="bg-surface-primary p-8 rounded-xl border border-low hover:border-primary transition-all duration-300 group flex flex-col justify-between aspect-square">
-<span class="material-symbols-outlined text-primary text-4xl group-hover:scale-110 transition-transform">sports_esports</span>
-<div>
-<h4 class="font-section-header text-lead-text mb-2">Video Games</h4>
-<p class="font-caption-xs text-caption-xs text-on-surface-variant">Interactive UX at its highest form.</p>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- Featured App 1: Love Always AI -->
-<section class="max-w-container-default mx-auto px-gutter mb-32" id="portfolio">
-<div class="flex flex-col gap-8">
-<div class="flex justify-between items-end">
-<div>
-<span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest">Case Study 01</span>
-<h2 class="font-section-header text-section-header text-primary mt-2">Love Always AI</h2>
-</div>
-<div class="flex gap-2">
-<span class="bg-surface-interactive px-3 py-1 rounded-full text-caption-xs font-label-sm uppercase border border-low">SwiftUI</span>
-<span class="bg-surface-interactive px-3 py-1 rounded-full text-caption-xs font-label-sm uppercase border border-low">Qwen 4</span>
-<span class="bg-surface-interactive px-3 py-1 rounded-full text-caption-xs font-label-sm uppercase border border-low">Supabase</span>
-<span class="bg-surface-interactive px-3 py-1 rounded-full text-caption-xs font-label-sm uppercase border border-low">iPhone Duo</span>
-</div>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-12 gap-12 border-figma rounded-3xl p-8 md:p-12 glass-card">
-<div class="md:col-span-7 flex flex-col gap-10">
-<div>
-<h3 class="font-label-sm text-primary uppercase mb-4 tracking-widest">The Idea</h3>
-<p class="font-body-base text-on-surface-variant"></p><p class="font-claude-response-body break-words whitespace-normal leading-[1.7]"><strong>Love Always AI started because people need a friend who's always there no judgment, no exhaustion, no disappearing.</strong></p>
-<p class="font-claude-response-body break-words whitespace-normal leading-[1.7]">Most AI apps feel transactional. You ask, it answers, you leave. Love Always AI is different. It remembers what you've told it. It knows your struggles, your wins, your goals. It doesn't forget. It doesn't judge. It just listens and motivates.</p><p></p>
-</div>
-<div class="grid grid-cols-2 gap-8">
-<div>
-<h3 class="font-label-sm text-primary uppercase mb-4 tracking-widest">Core Tech</h3>
-<ul class="space-y-2 text-caption-xs uppercase font-label-sm text-text-muted">
-<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-secondary rounded-full"></span> AI Companion Engine</li>
-<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-secondary rounded-full"></span> Cloud Backup</li>
-<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-secondary rounded-full"></span> StoreKit Integration</li>
-</ul>
-</div>
-<div>
-<h3 class="font-label-sm text-primary uppercase mb-4 tracking-widest">Status</h3>
-<div class="flex items-center gap-2">
-<span class="w-2 h-2 bg-green-500 rounded-full live-dot"></span>
-<span class="font-body-base">Live on App Store</span>
-</div><div class="flex items-center gap-2 mt-1"><span class="w-2 h-2 bg-green-500 rounded-full live-dot"></span><span class="font-body-base">Version 1.6 live on App Store</span></div><a class="flex items-center gap-1 mt-2 text-secondary hover:text-primary transition-colors font-label-sm uppercase tracking-wider text-xs" href="https://apps.apple.com/us/app/love-always-ai/id6760535944" target="_blank">
-    View on App Store
-    <span class="material-symbols-outlined text-sm">north_east</span>
-</a><a class="flex items-center gap-1 mt-2 text-secondary hover:text-primary transition-colors font-label-sm uppercase tracking-wider text-xs cursor-pointer" href="Love-always.html">
-    More Details
-    <span class="material-symbols-outlined text-sm">arrow_forward</span>
-</a><a class="flex items-center gap-1 mt-2 text-secondary hover:text-primary transition-colors font-label-sm uppercase tracking-wider text-xs" href="https://supahsushi.github.io/LoveAlwaysAI-web/index.html" target="_blank">
-    Love Always AI Website
-    <span class="material-symbols-outlined text-sm">north_east</span>
-</a><div class="mt-4">
-<img alt="Love Always AI App Icon" class="w-16 h-16 md:w-20 md:h-20 rounded-2xl shadow-lg border border-low glass-card p-1 object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHQy_RbgzIAsO3BDWfrjNd5T12ENSZJTbXUH6wudl3l4iK3RpjM4Ig1f4n3gdiNMkTSWBcSQBX3k3z2bO8zdPlGiOQ8B9jRdg3-jpXZXrvhuVNTHWdSFLXcEPuIHVVvgPXKRe0JzcQh_WwTxRvD4oicL5hRCOSoRqpkw-xomFfiWfRUW0MrROkKC46_5DCw_S_kSBXZ78YeVyCmJzhdSWXdCHmur__N2YtzbvM38E-7lTl-gnHHn5IQ8tXDSATK9unRj-MoV1FTu8">
-</div>
-</div>
-</div>
-<div>
-<h3 class="font-label-sm text-primary uppercase mb-4 tracking-widest">My Process (ADHD Edition)</h3>
-<p class="font-body-base text-on-surface-variant italic">
-                                "The hardest part is starting. The easiest part is perfecting. I built the prototype in a 48-hour sprint of pure flow state, then spent 3 weeks obsessing over the haptic feedback on a single button."
-                            </p>
-</div>
-</div>
-<div class="md:col-span-5 relative group">
-<div class="aspect-[941/1671] bg-surface-container-highest rounded-[3rem] border-[8px] border-surface-interactive overflow-hidden shadow-2xl transition-transform group-hover:scale-[1.02] duration-500">
-<img alt="App Screenshot" class="w-full h-full object-cover" src="love-always-chat.webp">
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- Featured App 2: Neuro Venture -->
-<section class="max-w-container-default mx-auto px-gutter mb-32" id="neuro-venture">
-<div class="flex flex-col gap-8">
-<div class="flex flex-row-reverse justify-between items-end">
-<div class="text-right">
-<span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest">Case Study 02</span>
-<h2 class="font-section-header text-section-header text-primary mt-2">Neuro Venture: ADHD Focus</h2>
-</div>
-<div class="flex flex-wrap gap-2">
-<span class="bg-surface-interactive px-3 py-1 rounded-full text-caption-xs font-label-sm uppercase border border-low">Gamification</span>
-<span class="bg-surface-interactive px-3 py-1 rounded-full text-caption-xs font-label-sm uppercase border border-low">WidgetKit</span>
-<span class="bg-surface-interactive px-3 py-1 rounded-full text-caption-xs font-label-sm uppercase border border-low">CoreData</span>
-<span class="bg-surface-interactive px-3 py-1 rounded-full text-caption-xs font-label-sm uppercase border border-low">iPhone Duo</span>
-</div>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-12 gap-12 border-figma rounded-3xl p-8 md:p-12 glass-card bg-surface-container-lowest/50">
-<div class="md:col-span-5 relative group order-last md:order-first">
-<div class="aspect-[9/19] bg-surface-container-highest rounded-[3rem] border-[8px] border-surface-interactive overflow-hidden shadow-2xl transition-transform group-hover:scale-[1.02] duration-500">
-<img alt="Neuro Venture Screenshot" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsvA01_etY97Ne7dG2-nltmfbp72m7c8QvEfpLMD4iewQ0ZdsSupadgu7QDtGBawXm6mRVUfcx3e0IEXH_b_SqKoo8BrgC_uO5_J-8vOk0QSfmvOFhdwmWMemHz5N06gkRmRS037ZqchYJmeeb-9mqRiOsBdcgg9XW974iH-WHPy7Ue5LfSlmngbwHJaRahv8kxx94CguHHfHAR-dJHpQcxphnFeWYTSwUqAARQXhZhxM4xGfE8nmlCD5XeoPbHnnTJBKpmCP8U_U">
-</div>
-</div>
-<div class="md:col-span-7 flex flex-col gap-10"><div><h3 class="font-label-sm text-primary uppercase mb-4 tracking-widest">Why This Exists</h3><p class="font-body-base text-on-surface-variant">Most habit trackers are boring. For a neurodivergent mind, "boring" means "forgotten." Neuro Venture turns daily chores into RPG quests. You're not just doing laundry; you're gaining XP for your "Household Resilience" stat. Version 1.5, coming soon, adds a tiny hero who walks across your Lock Screen while you focus, plus layouts made for iPhone Duo and iPad landscape.</p></div><div class="grid grid-cols-2 gap-8"><div><h3 class="font-label-sm text-primary uppercase mb-4 tracking-widest">Core Features</h3><ul class="space-y-2 text-caption-xs uppercase font-label-sm text-text-muted"><li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-secondary rounded-full"></span> SwiftUI</li><li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-secondary rounded-full"></span> Gamified productivity system</li><li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-secondary rounded-full"></span> Notifications, widgets + Live Activities</li></ul></div><div><h3 class="font-label-sm text-primary uppercase mb-4 tracking-widest">Status</h3><div class="flex items-center gap-2"><span class="w-2 h-2 bg-green-500 rounded-full live-dot"></span><span class="font-body-base">Live on App Store</span></div><a class="flex items-center gap-1 mt-2 text-secondary hover:text-primary transition-colors font-label-sm uppercase tracking-wider text-xs" href="https://apps.apple.com/us/app/neuro-venture-adhd-focus/id6759033245" target="_blank">VIEW ON APP STORE<span class="material-symbols-outlined text-sm">north_east</span></a><a class="flex items-center gap-1 mt-2 text-secondary hover:text-primary transition-colors font-label-sm uppercase tracking-wider text-xs cursor-pointer" href="Neuro-venture.html">MORE DETAILS<span class="material-symbols-outlined text-sm">arrow_forward</span></a><a class="flex items-center gap-1 mt-2 text-secondary hover:text-primary transition-colors font-label-sm uppercase tracking-wider text-xs cursor-pointer" href="Manual/neuro-venture/index.html">MANUAL<span class="material-symbols-outlined text-sm">arrow_forward</span></a><div class="mt-4"><img alt="Neuro Venture App Icon" class="w-16 h-16 md:w-20 md:h-20 rounded-2xl shadow-lg border border-low glass-card p-1 object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7DqJgrawqWJntlASAb8QjkfQ9oSj24uhXODOy4XapwqEcZ1O0TWXLrtFD88kiQPGbFZzmGw4izLhi1MLJgtt-PEIAllqjn-p727zswmNJrUARrBLoPdfQ6zUezX2NqJIJf50CKaRuEzIhZOVciZi2oYcA3E9mB2REVHKfkqe5m6RD_Kjg06Ivvdr1qVnn2-4gDkUORjHW8aVe7MtZPhmLxmQtK8ZvQxQrNco09YSJvk8qVLpC8lCVgw7X8ra3642KEVAY-RW1za8"></div></div></div><div><h3 class="font-label-sm text-primary uppercase mb-4 tracking-widest">Building It For The Brain It's Built For</h3><p class="font-body-base text-on-surface-variant">I used pixel-art visuals and instant XP and gold rewards because visible feedback is key to engagement.</p></div></div>
-</div>
-</div>
-</section>
-<!-- Featured App 3: GlucoMood -->
-<section class="max-w-container-default mx-auto px-gutter mb-32" id="glucomood">
-<div class="flex flex-col gap-8">
-<div class="flex flex-wrap justify-between items-end gap-4">
-<div>
-<span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest">Case Study 03</span>
-<h2 class="font-section-header text-section-header text-primary mt-2">GlucoMood: Diabetes &amp; Wellness</h2>
-</div>
-<div class="flex flex-wrap gap-2">
-<span class="bg-surface-interactive px-3 py-1 rounded-full text-caption-xs font-label-sm uppercase border border-low">SwiftUI</span>
-<span class="bg-surface-interactive px-3 py-1 rounded-full text-caption-xs font-label-sm uppercase border border-low">HealthKit</span>
-<span class="bg-surface-interactive px-3 py-1 rounded-full text-caption-xs font-label-sm uppercase border border-low">AI</span>
-<span class="bg-surface-interactive px-3 py-1 rounded-full text-caption-xs font-label-sm uppercase border border-low">iPhone Duo</span>
-</div>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-12 gap-12 border-figma rounded-3xl p-8 md:p-12 glass-card">
-<div class="md:col-span-7 flex flex-col gap-10">
-<div>
-<h3 class="font-label-sm text-primary uppercase mb-4 tracking-widest">The Idea</h3>
-<p class="font-body-base text-on-surface-variant">GlucoMood makes everyday health tracking feel more visual, approachable, and human. It combines glucose logging, movement, HealthKit activity, and Mimi AI support while keeping health data clear and grounded.</p>
-</div>
-<div class="grid grid-cols-2 gap-8">
-<div>
-<h3 class="font-label-sm text-primary uppercase mb-4 tracking-widest">Core Tech</h3>
-<ul class="space-y-2 text-caption-xs uppercase font-label-sm text-text-muted">
-<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-secondary rounded-full"></span> SwiftUI</li>
-<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-secondary rounded-full"></span> HealthKit</li>
-<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-secondary rounded-full"></span> AI wellness companion</li>
-</ul>
-</div>
-<div>
-<h3 class="font-label-sm text-primary uppercase mb-4 tracking-widest">Status</h3>
-<div class="flex items-center gap-2"><span class="w-2 h-2 bg-green-500 rounded-full live-dot"></span><span class="font-body-base">Live on App Store</span></div>
-<div class="flex items-center gap-2 mt-1"><span class="w-2 h-2 bg-green-500 rounded-full live-dot"></span><span class="font-body-base">Version 1.1 live on App Store</span></div>
-<a class="flex items-center gap-1 mt-2 text-secondary hover:text-primary transition-colors font-label-sm uppercase tracking-wider text-xs" href="https://apps.apple.com/us/app/glucomood/id6807535514" target="_blank">VIEW ON APP STORE<span class="material-symbols-outlined text-sm">north_east</span></a>
-<a class="flex items-center gap-1 mt-2 text-secondary hover:text-primary transition-colors font-label-sm uppercase tracking-wider text-xs cursor-pointer" href="glucomood.html">MORE DETAILS<span class="material-symbols-outlined text-sm">arrow_forward</span></a>
-<a class="flex items-center gap-1 mt-2 text-secondary hover:text-primary transition-colors font-label-sm uppercase tracking-wider text-xs" href="https://supahsushi.github.io/glucomood" target="_blank">GLUCOMOOD WEBSITE<span class="material-symbols-outlined text-sm">north_east</span></a>
-<div class="mt-4"><img alt="GlucoMood App Icon" class="w-16 h-16 md:w-20 md:h-20 rounded-2xl shadow-lg border border-low glass-card p-1 object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMWb_s0N57bp8P9MWQkOeGnvyqANvj2sWwhQPeMuDwPx9LGVIbOXJ56AsO6b1vrDQgJvBrhP-9wmohmFYSwRqpKxdcGpMcQCdd73g_M2PCAqJpJA3YsBHNzlWW1gGUec8TMCC83NYKeNcP6j3FbdYdjmqIkYslTd8Eie6wDcxa47hbPC4UXeqS5rsKkzcuZZ0QPgyApWzuGpKOZ_NcYsSDswzU7ZnuX8nGHJ9zdaNPhq-YcYkqEJtjSSqM3pSWWpGyIT5kY50HWmw"></div>
-</div>
-</div>
-<div>
-<h3 class="font-label-sm text-primary uppercase mb-4 tracking-widest">Making Health Feel Human</h3>
-<p class="font-body-base text-on-surface-variant italic">GlucoMood grew from a focused glucose tracker into a complete SwiftUI product with persistent history, movement rewards, StoreKit 2 subscriptions, HealthKit data, and safety-minded AI support. Version 1.1 adds layouts made for iPhone Duo, a redesigned Glucose Journal, and optional glucose sync through Apple Health.</p>
-</div>
-</div>
-<div class="md:col-span-5 relative group">
-<div class="aspect-[9/19] bg-surface-container-highest rounded-[3rem] border-[8px] border-surface-interactive overflow-hidden shadow-2xl transition-transform group-hover:scale-[1.02] duration-500">
-<img alt="GlucoMood Home screenshot" class="w-full h-full object-cover" src="glucomood-home.webp">
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- Featured App 4: Itadaki Task -->
-<section class="max-w-container-default mx-auto px-gutter mb-32" id="itadaki-task">
-<div class="flex flex-col gap-8">
-<div class="flex flex-row-reverse justify-between items-end">
-<div class="text-right">
-<span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest">Case Study 04</span>
-<h2 class="font-section-header text-section-header text-primary mt-2">Itadaki Task</h2>
-</div>
-<div class="flex gap-2 flex-wrap">
-<span class="bg-surface-interactive px-3 py-1 rounded-full text-caption-xs font-label-sm uppercase border border-low">SwiftUI</span>
-<span class="bg-surface-interactive px-3 py-1 rounded-full text-caption-xs font-label-sm uppercase border border-low">Gamified Tasks</span>
-<span class="bg-surface-interactive px-3 py-1 rounded-full text-caption-xs font-label-sm uppercase border border-low">StoreKit</span>
-</div>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-12 gap-12 border-figma rounded-3xl p-8 md:p-12 glass-card bg-surface-container-lowest/50">
-<div class="md:col-span-5 relative group order-last md:order-first">
-<div class="aspect-[9/19] bg-surface-container-highest rounded-[3rem] border-[8px] border-surface-interactive overflow-hidden shadow-2xl transition-transform group-hover:scale-[1.02] duration-500">
-<img alt="Itadaki Task to-do list screenshot" class="w-full h-full object-cover" src="itadaki-todo-list.webp">
-</div>
-</div>
-<div class="md:col-span-7 flex flex-col gap-10">
-<div>
-<h3 class="font-label-sm text-primary uppercase mb-4 tracking-widest">My Idea</h3>
-<p class="font-body-base text-on-surface-variant">There are already so many sushi restaurant games, so I wanted Itadaki Task to be something different: a to-do list for sushi lovers. It turns everyday tasks into sushi orders, where completing work feels like feeding a customer, earning badges, meeting characters, and making small progress visible.</p>
-</div>
-<div class="grid grid-cols-2 gap-8">
-<div>
-<h3 class="font-label-sm text-primary uppercase mb-4 tracking-widest">Core Features</h3>
-<ul class="space-y-2 text-caption-xs uppercase font-label-sm text-text-muted">
-<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-secondary rounded-full"></span> Sushi task system</li>
-<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-secondary rounded-full"></span> Badges + collection</li>
-<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-secondary rounded-full"></span> Premium chef alarms</li>
-</ul>
-</div>
-<div>
-<h3 class="font-label-sm text-primary uppercase mb-4 tracking-widest">Status</h3>
-<div class="flex items-center gap-2"><span class="w-2 h-2 bg-green-500 rounded-full live-dot"></span><span class="font-body-base">Live on App Store</span></div>
-<a class="flex items-center gap-1 mt-2 text-secondary hover:text-primary transition-colors font-label-sm uppercase tracking-wider text-xs" href="https://apps.apple.com/us/app/itadaki-task/id6816896264" target="_blank">VIEW ON APP STORE<span class="material-symbols-outlined text-sm">north_east</span></a>
-<a class="flex items-center gap-1 mt-2 text-secondary hover:text-primary transition-colors font-label-sm uppercase tracking-wider text-xs cursor-pointer" href="Itadaki-task.html">MORE DETAILS<span class="material-symbols-outlined text-sm">arrow_forward</span></a>
-<a class="flex items-center gap-1 mt-2 text-secondary hover:text-primary transition-colors font-label-sm uppercase tracking-wider text-xs" href="https://supahsushi.github.io/itadaki-task-website/" target="_blank">OFFICIAL WEBSITE<span class="material-symbols-outlined text-sm">north_east</span></a>
-<div class="mt-4"><img alt="Itadaki Task App Icon" class="w-16 h-16 md:w-20 md:h-20 rounded-2xl shadow-lg border border-low glass-card p-1 object-cover" src="itadaki-icon.png"></div>
-</div>
-</div>
-<div>
-<h3 class="font-label-sm text-primary uppercase mb-4 tracking-widest">Design Direction</h3>
-<p class="font-body-base text-on-surface-variant italic">A cozy Japanese sushi counter, built for ADHD-friendly motivation: visual rewards, clear daily limits, cheerful feedback, and a task flow that feels playful instead of punishing. Version 1.1, coming soon, adds layouts made for iPhone Duo.</p>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- Featured App 5: Bento Bill Organizer -->
-<section class="max-w-container-default mx-auto px-gutter mb-32" id="bento">
-<div class="flex flex-col gap-8">
-<div class="flex justify-between items-end">
-<div>
-<span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest">Case Study 05</span>
-<h2 class="font-section-header text-section-header text-primary mt-2">Bento: Bill Organizer</h2>
-</div>
-<div class="flex gap-2 flex-wrap">
-<span class="bg-surface-interactive px-3 py-1 rounded-full text-caption-xs font-label-sm uppercase border border-low">SwiftUI</span>
-<span class="bg-surface-interactive px-3 py-1 rounded-full text-caption-xs font-label-sm uppercase border border-low">SwiftData</span>
-<span class="bg-surface-interactive px-3 py-1 rounded-full text-caption-xs font-label-sm uppercase border border-low">iPhone Duo</span>
-</div>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-12 gap-12 border-figma rounded-3xl p-8 md:p-12 glass-card">
-<div class="md:col-span-7 flex flex-col gap-10">
-<div>
-<h3 class="font-label-sm text-primary uppercase mb-4 tracking-widest">The Idea</h3>
-<p class="font-body-base text-on-surface-variant">I tried a bunch of bill trackers and organizers, but I didn't really like any of them, so I thought of making my own, one that's tied to my Sushi Champloo characters. I wanted keeping track of bills to feel a little less stressful and maybe even a little cute. Bento packs every bill, subscription and due date into a red lacquer bento box with four compartments (Due Soon, This Month, Paid and Subscriptions), and every bill gets its own little Sushi Champloo friend.</p>
-</div>
-<div class="grid grid-cols-2 gap-8">
-<div>
-<h3 class="font-label-sm text-primary uppercase mb-4 tracking-widest">Core Features</h3>
-<ul class="space-y-2 text-caption-xs uppercase font-label-sm text-text-muted">
-<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-secondary rounded-full"></span> Folded + unfolded layouts</li>
-<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-secondary rounded-full"></span> 5 food collections</li>
-<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-secondary rounded-full"></span> Home Screen widgets</li>
-<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-secondary rounded-full"></span> Bill reminders + calendar</li>
-<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-secondary rounded-full"></span> StoreKit 2 Premium</li>
-<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-secondary rounded-full"></span> Private, optional iCloud sync</li>
-</ul>
-</div>
-<div>
-<h3 class="font-label-sm text-primary uppercase mb-4 tracking-widest">Status</h3>
-<div class="flex items-center gap-2"><span class="w-2 h-2 bg-green-500 rounded-full live-dot"></span><span class="font-body-base">Live on App Store</span></div>
-<div class="flex items-center gap-2 mt-1"><span class="w-2 h-2 bg-green-500 rounded-full live-dot"></span><span class="font-body-base">Version 1.3 live on App Store</span></div>
-<a class="flex items-center gap-1 mt-2 text-secondary hover:text-primary transition-colors font-label-sm uppercase tracking-wider text-xs cursor-pointer" href="bento.html">MORE DETAILS<span class="material-symbols-outlined text-sm">arrow_forward</span></a>
-<a class="flex items-center gap-1 mt-2 text-secondary hover:text-primary transition-colors font-label-sm uppercase tracking-wider text-xs" href="https://apps.apple.com/us/app/bento-bill-organizer/id6840506531" target="_blank">VIEW ON APP STORE<span class="material-symbols-outlined text-sm">north_east</span></a>
-<a class="flex items-center gap-1 mt-2 text-secondary hover:text-primary transition-colors font-label-sm uppercase tracking-wider text-xs" href="https://supahsushi.github.io/bento/" target="_blank">OFFICIAL WEBSITE<span class="material-symbols-outlined text-sm">north_east</span></a>
-<div class="mt-4"><img alt="Bento Bill Organizer App Icon" class="w-16 h-16 md:w-20 md:h-20 rounded-2xl shadow-lg border border-low glass-card p-1 object-cover" src="bento-icon.png"></div>
-</div>
-</div>
-<div>
-<h3 class="font-label-sm text-primary uppercase mb-4 tracking-widest">Designed For Two Screens</h3>
-<p class="font-body-base text-on-surface-variant italic">Designed for iPhone Duo first, and now for regular iPhones too. Folded, the whole bento fits on the front screen; unfolded, Home spreads into a Coming Up list and monthly progress side by side. No accounts, no ads, no tracking. Bills stay on the phone with SwiftData, or sync through your own private iCloud if you turn it on.</p>
-</div>
-</div>
-<div class="md:col-span-5 relative group flex items-center">
-<div class="w-full aspect-[11/16] bg-surface-container-highest rounded-[2.5rem] border-[8px] border-surface-interactive overflow-hidden shadow-2xl transition-transform group-hover:scale-[1.02] duration-500">
-<img alt="Bento home screen on iPhone Duo, folded" class="w-full h-full object-cover" src="bento-home-folded.jpg">
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- Skills Grid -->
-<section class="max-w-container-default mx-auto px-gutter mb-32" id="process">
-<div class="border-figma p-12 rounded-[3rem] bg-surface-container-lowest flex flex-col items-center text-center gap-8">
-<h2 class="font-section-header text-section-header text-primary">Technical Toolkit</h2>
-<div class="flex flex-wrap justify-center gap-3">
-<span class="px-6 py-3 bg-surface-interactive border border-low rounded-full font-label-sm text-label-sm text-on-surface-variant">SWIFTUI</span>
-<span class="px-6 py-3 bg-surface-interactive border border-low rounded-full font-label-sm text-label-sm text-on-surface-variant">COMBINE</span>
-<span class="px-6 py-3 bg-surface-interactive border border-low rounded-full font-label-sm text-label-sm text-on-surface-variant">SUPABASE</span>
-<span class="px-6 py-3 bg-surface-interactive border border-low rounded-full font-label-sm text-label-sm text-on-surface-variant">CORE DATA</span>
-<span class="px-6 py-3 bg-surface-interactive border border-low rounded-full font-label-sm text-label-sm text-on-surface-variant">SWIFTDATA</span>
-<span class="px-6 py-3 bg-primary-container text-on-primary-container rounded-full font-label-sm text-label-sm">AI APIs</span>
-<span class="px-6 py-3 bg-surface-interactive border border-low rounded-full font-label-sm text-label-sm text-on-surface-variant">GIT / GITHUB</span>
-<span class="px-6 py-3 bg-surface-interactive border border-low rounded-full font-label-sm text-label-sm text-on-surface-variant">HEALTHKIT</span>
-<span class="px-6 py-3 bg-surface-interactive border border-low rounded-full font-label-sm text-label-sm text-on-surface-variant">UI/UX DESIGN</span>
-<span class="px-6 py-3 bg-surface-interactive border border-low rounded-full font-label-sm text-label-sm text-on-surface-variant">STOREKIT</span>
-<span class="px-6 py-3 bg-surface-interactive border border-low rounded-full font-label-sm text-label-sm text-on-surface-variant">UNIT TESTING</span>
-</div>
-</div>
-</section>
-<!-- Contact Section -->
-<section class="max-w-container-default mx-auto px-gutter mb-32 text-center" id="contact">
-<div class="flex flex-col gap-6 max-w-2xl mx-auto">
-<h2 class="font-hero-display text-headline-lg-mobile md:text-headline-lg text-primary">Let's build something amazing together.</h2>
+    <article class="app">
+      <div>
+        <div class="app-top"><span class="badge"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwVNh_q2cuUDHH6VJYu4PJjAhS3JgwgQ9lE_lM7HZ8Fiytx_qSt93mdQxiylkxMP6T3hySE6UyUNvvwUrmtDNS6Q7QbJbD9WS0FC_pSqtW71J0botezQP2kF2X12DgwDJLhufBZUC_13lGV8zVRXCGyQjYAp3rRSbA1qdO2aUMDZF2Kj0xQY4mwuQEmb0DQqrbid5vpAf_4f4DNUDxQmXLRew9lveCy92VHCXTMTNhQwmWpPaymhGRzkjw12SvEnIqdG70YHps6Xg" alt="Neuro Venture app icon"></span><div><h3>Neuro Venture <span class="ver">v1.4</span></h3><p class="kicker"><span class="order">App 1</span> ADHD focus RPG</p></div></div>
+        <p class="desc">Turns daily chores into RPG quests with pixel-art heroes, XP and gold, because for a neurodivergent mind, boring means forgotten.</p>
+        <div class="tags"><span class="tag">Gamification</span><span class="tag">WidgetKit</span><span class="tag">Live Activities</span><span class="tag">Core Data</span></div>
+        <div class="status">Version 1.4 live on the App Store · 1.5 coming soon</div>
+        <div class="links"><a href="https://apps.apple.com/us/app/neuro-venture-adhd-focus/id6759033245">App Store ↗</a><a class="alt" href="Neuro-venture.html">Case study</a><a class="alt" href="Manual/neuro-venture/index.html">Manual</a></div>
+      </div>
+      <figure class="duo"><div class="duo-device"><img src="neuro-venture-duo-home-unfolded.jpg" alt="Neuro Venture home screen unfolded on iPhone Duo" loading="lazy"><span class="hinge"></span><span class="cam"></span></div><figcaption>Designed for iPhone Duo first</figcaption></figure>
+    </article>
 
+    <article class="app">
+      <div>
+        <div class="app-top"><span class="badge"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuClhaEo3NBswj9qygsheZjViOHJRhpvVWWZpFxykQ61MyWtfreGhyHz9ts5GsqeTV0CjY9niL36F-7aBadmcAXMvYMymriHbznQ5fQ6iD1DErOA7n8uXYUY0ux_ru6qK5furBJxk4OYbJ2lEppAuEQ9ALHu2VV0vEwlGKCLT95-m7SqAop03w9_dTxczTtn8QrAYoh6WyG43zOFCubrg5ypFi0F0yl5oSUPG8ac5PjqQqty3XgvQXygXfg9sLN69bGFO5G7ioK77wo" alt="Love Always AI app icon"></span><div><h3>Love Always AI <span class="ver">v1.6.1</span></h3><p class="kicker"><span class="order">App 2</span> AI companion who remembers</p></div></div>
+        <p class="desc">A friend who's always there, with no judgment and no disappearing. It remembers your struggles, wins and goals, then listens and motivates.</p>
+        <div class="tags"><span class="tag">SwiftUI</span><span class="tag">Qwen</span><span class="tag">Supabase</span><span class="tag">iPhone Duo</span></div>
+        <div class="status">Version 1.6.1 live on the App Store</div>
+        <div class="links"><a href="https://apps.apple.com/us/app/love-always-ai/id6760535944">App Store ↗</a><a class="alt" href="Love-always.html">Case study</a><a class="alt" href="https://supahsushi.github.io/LoveAlwaysAI-web/index.html">Website ↗</a></div>
+      </div>
+      <figure class="duo"><div class="duo-device"><img src="love-always-duo-chat-unfolded.jpg" alt="Love Always AI chat unfolded on iPhone Duo" loading="lazy"><span class="hinge"></span><span class="cam"></span></div><figcaption>Designed for iPhone Duo first</figcaption></figure>
+    </article>
 
-</div>
+    <article class="app">
+      <div>
+        <div class="app-top"><span class="badge"><img src="glucomood-icon.png" alt="GlucoMood app icon"></span><div><h3>GlucoMood <span class="ver">v1.1</span></h3><p class="kicker"><span class="order">App 3</span> Diabetes &amp; wellness companion</p></div></div>
+        <p class="desc">Glucose logging, movement motivation and supportive Mimi AI chats, all in one place. GlucoMood makes everyday health tracking feel visual, approachable and human, with persistent history, HealthKit activity, StoreKit 2 subscriptions and safety-minded AI support. Version 1.1 adds iPhone Duo layouts and a redesigned Glucose Journal.</p>
+        <div class="tags"><span class="tag">SwiftUI</span><span class="tag">HealthKit</span><span class="tag">AI companion</span><span class="tag">StoreKit 2</span><span class="tag">iPhone Duo</span></div>
+        <div class="status">Version 1.1 live on the App Store</div>
+        <div class="links"><a href="https://apps.apple.com/us/app/glucomood/id6807535514">App Store ↗</a><a class="alt" href="glucomood.html">Case study</a><a class="alt" href="https://supahsushi.github.io/glucomood">Website ↗</a></div>
+      </div>
+      <figure class="duo"><div class="duo-device"><img src="glucomood-duo-home-screen.webp" alt="GlucoMood home screen unfolded on iPhone Duo" loading="lazy"><span class="hinge"></span><span class="cam"></span></div><figcaption>Designed for iPhone Duo first</figcaption></figure>
+    </article>
+
+    <article class="app">
+      <div>
+        <div class="app-top"><span class="badge"><img src="itadaki-icon-small.png" alt="Itadaki Task app icon"></span><div><h3>Itadaki Task <span class="ver">v1.1</span></h3><p class="kicker"><span class="order">App 4</span> A to-do list for sushi lovers</p></div></div>
+        <p class="desc">Every task becomes a sushi order. Finish your work to feed a customer, earn badges and meet characters at a cozy sushi counter.</p>
+        <div class="tags"><span class="tag">SwiftUI</span><span class="tag">Gamified tasks</span><span class="tag">StoreKit</span></div>
+        <div class="status">Version 1.1 live on the App Store</div>
+        <div class="links"><a href="https://apps.apple.com/us/app/itadaki-task/id6816896264">App Store ↗</a><a class="alt" href="Itadaki-task.html">Case study</a><a class="alt" href="https://supahsushi.github.io/itadaki-task-website/">Website ↗</a></div>
+      </div>
+      <figure class="duo"><div class="duo-device"><img src="itadaki-duo-todo-list.webp" alt="Itadaki Task order list unfolded on iPhone Duo" loading="lazy"><span class="hinge"></span><span class="cam"></span></div><figcaption>Designed for iPhone Duo first</figcaption></figure>
+    </article>
+
+    <article class="app">
+      <div>
+        <div class="app-top"><span class="badge"><img src="bento-icon.png" alt="Bento app icon"></span><div><h3>Bento <span class="ver">v1.3</span></h3><p class="kicker"><span class="order">App 5</span> Bill organizer</p></div></div>
+        <p class="desc">Every bill and subscription packed into a red lacquer bento box, each with its own little Sushi Champloo friend. No accounts, ads or tracking.</p>
+        <div class="tags"><span class="tag">SwiftUI</span><span class="tag">SwiftData</span><span class="tag">Widgets</span><span class="tag">iCloud sync</span></div>
+        <div class="status">Version 1.3 live on the App Store</div>
+        <div class="links"><a href="https://apps.apple.com/us/app/bento-bill-organizer/id6840506531">App Store ↗</a><a class="alt" href="bento.html">Case study</a><a class="alt" href="https://supahsushi.github.io/bento/">Website ↗</a></div>
+      </div>
+      <figure class="duo"><div class="duo-device"><img src="bento-home-unfolded.jpg" alt="Bento home screen unfolded on iPhone Duo" loading="lazy"><span class="hinge"></span><span class="cam"></span></div><figcaption>Designed for iPhone Duo first</figcaption></figure>
+    </article>
+
+  </div>
 </section>
-</main>
-<!-- Footer -->
-<footer class="bg-surface-container border-t border-low w-full py-stack-lg">
-<div class="flex flex-col md:flex-row justify-between items-center gap-stack-md px-margin-page max-w-container-default mx-auto">
 
-<p class="font-body-base text-text-muted">© 2026 JenB • Built with precision &amp; caffeine</p>
-<div class="flex gap-5 items-center">
-<a class="text-text-muted hover:text-primary transition-colors" href="https://github.com/supahsushi" target="_blank" aria-label="GitHub" title="GitHub">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.58v-2.02c-3.34.73-4.04-1.6-4.04-1.6-.55-1.4-1.34-1.76-1.34-1.76-1.1-.75.08-.74.08-.74 1.2.09 1.84 1.24 1.84 1.24 1.08 1.84 2.83 1.31 3.52 1 .1-.78.42-1.31.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.31-.54-1.52.12-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.25 2.87.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.84.58A12 12 0 0 0 12 .3z"/></svg>
-</a>
-<a class="text-text-muted hover:text-primary transition-colors" href="https://www.linkedin.com/in/jin4" target="_blank" aria-label="LinkedIn" title="LinkedIn">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.8 0 0 .78 0 1.75v20.5C0 23.22.8 24 1.77 24h20.45c.98 0 1.78-.78 1.78-1.75V1.75C24 .78 23.2 0 22.22 0z"/></svg>
-</a>
-<a class="text-text-muted hover:text-primary transition-colors" href="mailto:bentulj4@gmail.com" aria-label="Email" title="Email">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M2 4h20a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm18.4 2H3.6l8.4 6.3L20.4 6zM3 8.24V18h18V8.24l-8.4 6.3a1 1 0 0 1-1.2 0L3 8.24z"/></svg>
-</a>
-</div>
-</div>
+<style>
+.about{display:grid;grid-template-columns:1.3fr 1fr;gap:22px}
+.about p{color:var(--muted);font-weight:600;margin:0 0 12px}
+.interests{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.interest{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.05);border:1px solid var(--panel-line);border-radius:18px;padding:12px 14px;font-weight:800}
+.interest span{font-size:1.4rem}
+.toolkit{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.toolkit span{font-weight:900;font-size:.88rem;padding:8px 14px;border-radius:999px;background:var(--orange);color:#fff}
+h4.mini{margin:0 0 10px;color:var(--gold);font-size:1.15rem;font-weight:900}
+@media (max-width:860px){.about{grid-template-columns:1fr}}
+</style>
+<section class="wrap" id="about">
+  <div class="panel">
+    <h2>Hi, I'm Jen</h2>
+    <p class="sub">iOS developer and designer in Southern California</p>
+    <div class="about">
+      <div>
+        <p>I build apps from a very personal place. A lot of what I make comes from real life: living with ADHD, managing diabetes, and noticing the little things that make an app feel either overwhelming or genuinely helpful.</p>
+        <p>My background is in graphic design and UX, so I care a lot about flow and emotional tone. I spend many late nights coding and designing, figuring out how to make apps feel warm, thoughtful and easy to connect with.</p>
+        <h4 class="mini" style="margin-top:18px">Technical toolkit</h4>
+        <div class="toolkit"><span>SwiftUI</span><span>Combine</span><span>SwiftData</span><span>Core Data</span><span>HealthKit</span><span>StoreKit 2</span><span>WidgetKit</span><span>Supabase</span><span>AI APIs</span><span>Git &amp; GitHub</span><span>UI/UX Design</span></div>
+      </div>
+      <div>
+        <h4 class="mini">Creative fuel</h4>
+        <div class="interests">
+          <div class="interest"><span>🎬</span>Anime</div>
+          <div class="interest"><span>👻</span>Paranormal</div>
+          <div class="interest"><span>🥾</span>Hiking</div>
+          <div class="interest"><span>🏓</span>Pickleball</div>
+          <div class="interest"><span>🎮</span>Video games</div>
+          <div class="interest"><span>🍣</span>Sushi</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.art{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;background:linear-gradient(120deg,#fff3e6,#ffd9b8);color:#3a1606;border-radius:34px;padding:clamp(22px,4vw,36px);box-shadow:var(--shadow);margin-bottom:28px}
+.art h2{margin:0 0 4px;font-size:clamp(1.7rem,4vw,2.4rem);font-weight:900;letter-spacing:-.03em;color:#c93d0e}
+.art p{margin:0;font-weight:700;max-width:560px}
+.art a{font-weight:900;padding:13px 22px;border-radius:999px;background:#c93d0e;color:#fff}
+footer{padding:20px 0 70px;text-align:center}
+footer h2{font-size:clamp(1.9rem,5vw,3rem);font-weight:900;letter-spacing:-.03em;margin:0 0 16px;line-height:1.05}
+footer .btns{justify-content:center}
+footer small{display:block;margin-top:28px;color:var(--muted);font-weight:700}
+</style>
+<section class="wrap">
+  <div class="art">
+    <div>
+      <h2>Also an AI creator 🎨</h2>
+      <p>I create the Sushi Champloo characters and art that live inside my apps. See the full collection in my AI portfolio.</p>
+    </div>
+    <a href="https://supahsushi.github.io/ai-art-portfolio/">View AI Portfolio ↗</a>
+  </div>
+</section>
+
+<footer class="wrap">
+  <h2>Let's build something<br>warm together.</h2>
+  <div class="btns">
+    <a class="btn" href="mailto:bentulj4@gmail.com">Email me</a>
+    <a class="btn ghost" href="https://www.linkedin.com/in/jin4">LinkedIn ↗</a>
+    <a class="btn ghost" href="https://github.com/supahsushi">GitHub ↗</a>
+  </div>
+  <small>© 2026 Jen B. · Sushi Champloo · Built with SwiftUI love &amp; caffeine</small>
 </footer>
-<script>
-        // Smooth scroll for anchors
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth'
-                    });
-                }
-            });
-        });
-    </script>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-</body></html>
+</body>
+</html>
