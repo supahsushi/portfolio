@@ -254,8 +254,9 @@
 <div>
 <h3 class="font-section-header text-2xl text-on-background mb-3">06 — Mimi AI</h3>
 <p class="font-lead-text text-secondary opacity-90">Mimi started as an idea for making GlucoMood feel more supportive, but eventually became a working AI wellness companion inside the app. She can have contextual conversations and respond to glucose information when it is available, while staying within clear safety boundaries. Mimi is designed for encouragement and general wellness support, not diagnosis, medication changes, insulin dosing, or replacing medical care.</p>
+<p class="font-lead-text text-secondary opacity-90 mt-4">Mimi has light and dark looks too. Hers follow the time of day: warm orange during the day, and a cozy dark brown from 6 PM to 6 AM.</p>
 </div>
-<img alt="Mimi AI screen" class="rounded-xl border border-low shadow-2xl h-auto mx-auto" style="width:48vw;max-width:230px" src="glucomood-mimi.webp">
+<img alt="Mimi AI in her day look and her night look" class="rounded-xl border border-low shadow-2xl h-auto mx-auto" style="width:100%;max-width:340px" src="glucomood-mimi-day-night.webp">
 </div>
 <div class="mt-8">
 <p class="font-lead-text text-secondary opacity-90 mb-4">Mimi's brain lives as a Supabase Edge Function, not client-side Swift, so the OpenRouter API key never ships inside the app bundle at all &mdash; it's pulled from a server-side environment secret. This is an early version of that function, safety guardrails and all. The live one has kept changing since.</p>
@@ -430,7 +431,7 @@ function jsonResponse(payload: unknown, status = 200) {
 <h3 class="font-section-header text-2xl text-on-background mb-3">11 — Light Mode and Dark Mode</h3>
 <p class="font-lead-text text-secondary opacity-90">GlucoMood has a dark mode, on both the regular iPhone and iPhone Duo. It follows your phone’s setting. Instead of one gray theme, Home gets its own night colors for each glucose state: midnight blue for low, deep emerald for in range, dark amber for elevated and black cherry for high. The Journal turns dark too, so checking a reading at night is easier on the eyes.</p>
 <img alt="GlucoMood Home on an unfolded iPhone Duo in light and dark mode" class="rounded-xl border border-low shadow-2xl h-auto mt-8 mx-auto" style="width:100%;max-width:100%" loading="lazy" src="glucomood-duo-light-dark.webp">
-<img alt="GlucoMood Home on iPhone in light and dark mode" class="rounded-xl border border-low shadow-2xl h-auto mt-8 mx-auto" style="width:100%;max-width:460px" loading="lazy" src="glucomood-iphone-light-dark.webp">
+<img alt="GlucoMood Home on iPhone in light mode, dark mode, and dark mode with high glucose" class="rounded-xl border border-low shadow-2xl h-auto mt-8 mx-auto" style="width:100%;max-width:620px" loading="lazy" src="glucomood-iphone-light-dark.webp">
 </div>
 </div>
 <!-- Step 12 -->
