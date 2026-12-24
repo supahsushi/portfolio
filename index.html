@@ -83,7 +83,7 @@ header,section,footer{position:relative;z-index:1}
 
 <style>
 .hero{display:grid;grid-template-columns:1.05fr 1fr;gap:28px;align-items:center;padding:24px 0 40px}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:.9rem;background:var(--chip);border:1px solid var(--chip-line);padding:6px 14px;border-radius:999px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:.9rem;background:#5a2f17;color:#fff8f1;border:1px solid rgba(255,210,160,.35);padding:6px 14px;border-radius:999px;box-shadow:0 6px 14px rgba(60,20,0,.3)}
 .hero h1{font-size:clamp(3rem,9vw,6.2rem);line-height:.9;letter-spacing:-.045em;margin:18px 0 14px;font-weight:900;text-shadow:0 6px 0 rgba(120,30,0,.18)}
 .tagline{color:var(--yellow);font-weight:900;font-size:clamp(1.2rem,2.6vw,1.6rem);line-height:1.2;margin:0 0 12px}
 .lead{font-size:1.08rem;color:var(--muted);margin:0 0 22px;max-width:560px;font-weight:700}
@@ -94,14 +94,14 @@ header,section,footer{position:relative;z-index:1}
 .btns{display:flex;gap:12px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;gap:8px;font-weight:900;padding:13px 22px;border-radius:999px;background:#fff;color:#c93d0e;box-shadow:var(--shadow)}
 .btn.ghost{background:transparent;color:#fff;border:2px solid #fff;box-shadow:none}
-.stage{position:relative;display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center}
-.phones{position:relative;height:520px}
+.stage{position:relative;display:grid;grid-template-columns:1fr;gap:18px;align-items:center}
+.phones{position:relative;height:520px;width:min(470px,100%);margin:0 auto}
 .phone{position:absolute;width:210px;border-radius:38px;padding:8px;background:linear-gradient(160deg,#ffcf9a,#b8642c 40%,#5b2a10);box-shadow:0 30px 60px rgba(60,14,0,.45)}
 .phone img{border-radius:31px;width:100%;aspect-ratio:9/19.5;object-fit:cover;object-position:top}
 .p1{left:0;top:70px;transform:rotate(-9deg)}
 .p2{left:120px;top:0;z-index:2;width:228px}
 .p3{left:250px;top:80px;transform:rotate(8deg)}
-.callouts{display:flex;flex-direction:column;gap:16px;max-width:190px}
+.callouts{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}
 .callout{display:grid;grid-template-columns:40px 1fr;gap:10px;align-items:start}
 .ring{width:40px;height:40px;border-radius:50%;border:2px solid var(--yellow);display:grid;place-items:center;color:var(--yellow)}
 .ring svg{width:20px;height:20px}
@@ -170,8 +170,8 @@ header,section,footer{position:relative;z-index:1}
 </style>
 <section class="wrap" id="how">
   <div class="panel" style="position:relative">
-    <img class="peek bob" src="mascot-tuna.png" alt="" style="top:-62px;right:34px">
-    <h2>How I Build an App</h2>
+    
+    <h2 style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><img src="mascot-tuna.png" alt="" class="bob" style="width:84px;height:auto;filter:drop-shadow(0 8px 12px rgba(0,0,0,.4))">How I Build an App</h2>
     <p class="sub">From a real-life problem to the App Store. Small steps, lots of care.</p>
     <div class="steps">
       <div class="step"><div class="num">1</div><h3>Start with a real need</h3><p>Every app begins with something I struggle with myself, like remembering tasks, tracking glucose or staying on top of bills.</p></div>
@@ -230,10 +230,10 @@ header,section,footer{position:relative;z-index:1}
 
     <article class="app">
       <div>
-        <div class="app-top"><span class="badge"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwVNh_q2cuUDHH6VJYu4PJjAhS3JgwgQ9lE_lM7HZ8Fiytx_qSt93mdQxiylkxMP6T3hySE6UyUNvvwUrmtDNS6Q7QbJbD9WS0FC_pSqtW71J0botezQP2kF2X12DgwDJLhufBZUC_13lGV8zVRXCGyQjYAp3rRSbA1qdO2aUMDZF2Kj0xQY4mwuQEmb0DQqrbid5vpAf_4f4DNUDxQmXLRew9lveCy92VHCXTMTNhQwmWpPaymhGRzkjw12SvEnIqdG70YHps6Xg" alt="Neuro Venture app icon"></span><div><h3>Neuro Venture <span class="ver">v1.4</span></h3><p class="kicker"><span class="order">App 1</span> ADHD focus RPG</p></div></div>
+        <div class="app-top"><span class="badge"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwVNh_q2cuUDHH6VJYu4PJjAhS3JgwgQ9lE_lM7HZ8Fiytx_qSt93mdQxiylkxMP6T3hySE6UyUNvvwUrmtDNS6Q7QbJbD9WS0FC_pSqtW71J0botezQP2kF2X12DgwDJLhufBZUC_13lGV8zVRXCGyQjYAp3rRSbA1qdO2aUMDZF2Kj0xQY4mwuQEmb0DQqrbid5vpAf_4f4DNUDxQmXLRew9lveCy92VHCXTMTNhQwmWpPaymhGRzkjw12SvEnIqdG70YHps6Xg" alt="Neuro Venture app icon"></span><div><h3>Neuro Venture <span class="ver">v1.5</span></h3><p class="kicker"><span class="order">App 1</span> ADHD focus RPG</p></div></div>
         <p class="desc">Turns daily chores into RPG quests with pixel-art heroes, XP and gold, because for a neurodivergent mind, boring means forgotten.</p>
-        <div class="tags"><span class="tag duo-tag">iPhone Duo coming in 1.5</span><span class="tag">Gamification</span><span class="tag">WidgetKit</span><span class="tag">Live Activities</span><span class="tag">Core Data</span></div>
-        <div class="status">Version 1.4 live · 1.5 in App Review</div>
+        <div class="tags"><span class="tag duo-tag">Available on iPhone Duo</span><span class="tag">Gamification</span><span class="tag">WidgetKit</span><span class="tag">Live Activities</span><span class="tag">Core Data</span></div>
+        <div class="status">Version 1.5 live on the App Store</div>
         <div class="links"><a href="https://apps.apple.com/us/app/neuro-venture-adhd-focus/id6759033245">App Store ↗</a><a class="alt" href="Neuro-venture.html">Case study</a><a class="alt" href="Manual/neuro-venture/index.html">Manual</a></div>
       </div>
       <div class="shot"><img src="neuro-venture-focus-timer.webp" alt="Neuro Venture focus timer screen" loading="lazy"></div>
@@ -299,7 +299,7 @@ h4.mini{margin:0 0 10px;color:var(--gold);font-size:1.15rem;font-weight:900}
 </style>
 <section class="wrap" id="about">
   <div class="panel" style="position:relative">
-    <img class="peek bob" src="mascot-octopus.png" alt="" style="top:-54px;left:40px">
+    <img class="peek bob" src="mascot-unagi.png" alt="" style="top:-54px;left:40px">
     <h2>Hi, I'm Jen</h2>
     <p class="sub">iOS developer and designer in Southern California</p>
     <div class="about">
@@ -328,6 +328,15 @@ h4.mini{margin:0 0 10px;color:var(--gold);font-size:1.15rem;font-weight:900}
 .art{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;background:linear-gradient(120deg,#fff3e6,#ffd9b8);color:#3a1606;border-radius:34px;padding:clamp(22px,4vw,36px);box-shadow:var(--shadow);margin-bottom:28px}
 .art h2{margin:0 0 4px;font-size:clamp(1.7rem,4vw,2.4rem);font-weight:900;letter-spacing:-.03em;color:#c93d0e}
 .art p{margin:0;font-weight:700;max-width:560px}
+
+.stickers{display:grid;grid-template-columns:repeat(7,1fr);gap:12px;margin-top:22px}
+.stk{margin:0;text-align:center}
+.stk img{width:100%;max-width:120px;margin:0 auto;filter:drop-shadow(0 8px 12px rgba(120,40,10,.3));transition:transform .2s}
+.stk:nth-child(odd) img{transform:rotate(-4deg)}.stk:nth-child(even) img{transform:rotate(4deg)}
+.stk:hover img{transform:scale(1.08) rotate(0)}
+.stk figcaption{margin-top:6px;font-weight:900;font-size:.8rem;color:#7a2e10}
+@media (max-width:860px){.stickers{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:480px){.stickers{grid-template-columns:repeat(3,1fr)}}
 .art a{font-weight:900;padding:13px 22px;border-radius:999px;background:#c93d0e;color:#fff}
 footer{padding:20px 0 70px;text-align:center}
 footer h2{font-size:clamp(1.9rem,5vw,3rem);font-weight:900;letter-spacing:-.03em;margin:0 0 16px;line-height:1.05}
@@ -335,12 +344,15 @@ footer .btns{justify-content:center}
 footer small{display:block;margin-top:28px;color:var(--muted);font-weight:700}
 </style>
 <section class="wrap">
-  <div class="art">
-    <div>
-      <h2>Also an AI creator 🎨</h2>
-      <p>I create the Sushi Champloo characters and art that live inside my apps. See the full collection in my AI portfolio.</p>
+  <div class="art" style="flex-direction:column;align-items:stretch">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap">
+      <div>
+        <h2>Also an AI creator 🎨</h2>
+        <p>I create the Sushi Champloo characters and art that live inside my apps. See the full collection in my AI portfolio.</p>
+      </div>
+      <a href="https://supahsushi.github.io/ai-art-portfolio/">View AI Portfolio ↗</a>
     </div>
-    <a href="https://supahsushi.github.io/ai-art-portfolio/">View AI Portfolio ↗</a>
+    <div class="stickers"><figure class="stk"><img src="sticker-mecha.png" alt="Sushi Mecha, a Sushi Champloo character" loading="lazy"><figcaption>Sushi Mecha</figcaption></figure><figure class="stk"><img src="sticker-camper-van.png" alt="Camper Van Crew, a Sushi Champloo character" loading="lazy"><figcaption>Camper Van Crew</figcaption></figure><figure class="stk"><img src="sticker-dj-tako.png" alt="DJ Tako, a Sushi Champloo character" loading="lazy"><figcaption>DJ Tako</figcaption></figure><figure class="stk"><img src="sticker-squid-dj.png" alt="Squid the DJ, a Sushi Champloo character" loading="lazy"><figcaption>Squid the DJ</figcaption></figure><figure class="stk"><img src="sticker-salmon-skate.png" alt="Salmon Skater, a Sushi Champloo character" loading="lazy"><figcaption>Salmon Skater</figcaption></figure><figure class="stk"><img src="sticker-tamago-skate.png" alt="Tamago Skater, a Sushi Champloo character" loading="lazy"><figcaption>Tamago Skater</figcaption></figure><figure class="stk"><img src="sticker-unagi.png" alt="Unagi the Surfer, a Sushi Champloo character" loading="lazy"><figcaption>Unagi the Surfer</figcaption></figure></div>
   </div>
 </section>
 
