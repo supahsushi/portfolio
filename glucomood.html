@@ -236,7 +236,7 @@
 <h3 class="font-section-header text-2xl text-on-background mb-3">04 — Movement in Food Form</h3>
 <p class="font-lead-text text-secondary opacity-90">While building the activity side of GlucoMood, I wanted movement to feel more rewarding than another step counter. That became “Movement in Food Form,” a playful feature that turns daily movement into food equivalents and gives users a different way to understand their activity. Users can set their own step goal, and the food equivalent changes as they keep moving.</p>
 </div>
-<img alt="Movement in Food Form screen" class="rounded-xl border border-low shadow-2xl max-w-full h-auto" src="glucomood-steps.webp">
+<img alt="Movement in Food Form screen" class="rounded-xl border border-low shadow-2xl h-auto mx-auto" style="width:48vw;max-width:230px" src="glucomood-steps.webp">
 </div>
 </div>
 <!-- Step 5 -->
@@ -255,7 +255,7 @@
 <h3 class="font-section-header text-2xl text-on-background mb-3">06 — Mimi AI</h3>
 <p class="font-lead-text text-secondary opacity-90">Mimi started as an idea for making GlucoMood feel more supportive, but eventually became a working AI wellness companion inside the app. She can have contextual conversations and respond to glucose information when it is available, while staying within clear safety boundaries. Mimi is designed for encouragement and general wellness support, not diagnosis, medication changes, insulin dosing, or replacing medical care.</p>
 </div>
-<img alt="Mimi AI screen" class="rounded-xl border border-low shadow-2xl max-w-full h-auto" src="glucomood-mimi.webp">
+<img alt="Mimi AI screen" class="rounded-xl border border-low shadow-2xl h-auto mx-auto" style="width:48vw;max-width:230px" src="glucomood-mimi.webp">
 </div>
 <div class="mt-8">
 <p class="font-lead-text text-secondary opacity-90 mb-4">Mimi's brain lives as a Supabase Edge Function, not client-side Swift, so the OpenRouter API key never ships inside the app bundle at all &mdash; it's pulled from a server-side environment secret. This is an early version of that function, safety guardrails and all. The live one has kept changing since.</p>
@@ -416,10 +416,29 @@ function jsonResponse(payload: unknown, status = 200) {
 <div class="absolute -left-[52px] w-10 h-10 bg-primary text-on-primary rounded-full flex items-center justify-center font-bold text-xl z-10 shadow-lg shadow-primary/20">10</div>
 <div>
 <h3 class="font-section-header text-2xl text-on-background mb-3">10 — A Gentler Journal, and Apple Health</h3>
-<p class="font-lead-text text-secondary opacity-90">I redesigned Logs as the Glucose Journal, a calmer place to look back at readings by day and month. I also added two optional Apple Health features: saving your GlucoMood logs to Apple Health, and showing the readings a CGM or meter app shares there. Both stay off until you turn them on.</p>
+<p class="font-lead-text text-secondary opacity-90">My goal for Logs was to keep the whole day in one place. My Logs holds what you record yourself, like taking your medications, insulin and glucose readings. The HealthKit section shows your activities from Apple Health, such as walks, workouts and daily steps.</p>
+<p class="font-lead-text text-secondary opacity-90 mt-4">I redesigned Logs as the Glucose Journal, a calmer place to look back at readings by day and month. I also added two optional Apple Health features: saving your GlucoMood logs to Apple Health, and showing the readings a CGM or meter app shares there. Both stay off until you turn them on.</p>
 <p class="font-lead-text text-secondary opacity-90 mt-4">Those shared readings can arrive hours late, so GlucoMood shows the time of each one and never presents it as live. With health data, being honest about what a number means matters as much as showing it.</p>
 <p class="font-lead-text text-secondary opacity-90 mt-4">Version 1.1 went live on the App Store in December 2026.</p>
-<img alt="Glucose Journal on iPhone Duo, unfolded and folded" class="rounded-xl border border-low shadow-2xl w-full h-auto mt-8" loading="lazy" src="glucomood-duo-journal.webp">
+<img alt="Glucose Journal on an unfolded iPhone Duo in light and dark mode: medications and glucose in My Logs, activities in HealthKit" class="rounded-xl border border-low shadow-2xl h-auto mt-8 mx-auto" style="width:100%;max-width:100%" loading="lazy" src="glucomood-logs-light-dark.webp">
+</div>
+</div>
+<!-- Step 11 -->
+<div class="relative">
+<div class="absolute -left-[52px] w-10 h-10 bg-primary text-on-primary rounded-full flex items-center justify-center font-bold text-xl z-10 shadow-lg shadow-primary/20">11</div>
+<div>
+<h3 class="font-section-header text-2xl text-on-background mb-3">11 — Light Mode and Dark Mode</h3>
+<p class="font-lead-text text-secondary opacity-90">GlucoMood has a dark mode, on both the regular iPhone and iPhone Duo. It follows your phone’s setting. Instead of one gray theme, Home gets its own night colors for each glucose state: midnight blue for low, deep emerald for in range, dark amber for elevated and black cherry for high. The Journal turns dark too, so checking a reading at night is easier on the eyes.</p>
+<img alt="GlucoMood Home on an unfolded iPhone Duo in light and dark mode" class="rounded-xl border border-low shadow-2xl h-auto mt-8 mx-auto" style="width:100%;max-width:100%" loading="lazy" src="glucomood-duo-light-dark.webp">
+<img alt="GlucoMood Home on iPhone in light and dark mode" class="rounded-xl border border-low shadow-2xl h-auto mt-8 mx-auto" style="width:100%;max-width:460px" loading="lazy" src="glucomood-iphone-light-dark.webp">
+</div>
+</div>
+<!-- Step 12 -->
+<div class="relative">
+<div class="absolute -left-[52px] w-10 h-10 bg-primary text-on-primary rounded-full flex items-center justify-center font-bold text-xl z-10 shadow-lg shadow-primary/20">12</div>
+<div>
+<h3 class="font-section-header text-2xl text-on-background mb-3">12 — Next: Food Steps on Apple Watch</h3>
+<p class="font-lead-text text-secondary opacity-90">I’m working on an Apple Watch complication for Movement in Food Form. It puts your steps on the watch face as food, so a quick look at your wrist can show how far you’ve moved. It’s still in progress and isn’t in the App Store version yet.</p>
 </div>
 </div>
 </div>
@@ -449,7 +468,8 @@ function jsonResponse(payload: unknown, status = 200) {
 <script>
     // Intersection Observer for fade-in effects
     const observerOptions = {
-        threshold: 0.1
+        // Any visible part counts: on a phone the timeline is too tall for 10% to ever fit.
+        threshold: 0
     };
 
     const observer = new IntersectionObserver((entries) => {
