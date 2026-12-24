@@ -66,14 +66,32 @@ body{background:#1b1109;color:#f4ded0;-webkit-font-smoothing:antialiased}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
 <link href="case-theme.css" rel="stylesheet">
+<link href="itadaki-desk.css" rel="stylesheet">
 </head>
-<body class="font-body-base bg-background selection:bg-primary/30 selection:text-primary">
+<body class="desk font-body-base bg-background selection:bg-primary/30 selection:text-primary">
+<div class="noren-gate" id="noren-gate" role="dialog" aria-label="Welcome to the Itadaki Task sushi counter">
+<div class="noren-rod"></div>
+<div class="noren-cloth" aria-hidden="true">
+<div class="noren-panel noren-p1"><span class="kanji">寿</span><span class="crest"><img src="mascot-supahsushi.png" alt=""></span></div>
+<div class="noren-panel noren-p2"><span class="kanji">司</span><span class="crest"><img src="mascot-tuna.png" alt=""></span></div>
+</div>
+<div class="noren-sign">
+<div class="jp">いらっしゃいませ!</div>
+<div class="en">Welcome! Come on in and eat 🍣</div>
+<button type="button" id="noren-enter">Step inside</button>
+</div>
+</div>
+<script>
+(function(){var g=document.getElementById('noren-gate'),b=document.getElementById('noren-enter');
+if(b&&g){b.addEventListener('click',function(){g.classList.add('open');});}})();
+</script>
+
 <div class="sc-deco" aria-hidden="true">
 <img class="sc-branch sc-tl" src="blossom-branch.svg" alt="">
 <img class="sc-branch sc-tr" src="blossom-branch.svg" alt="">
 <img class="sc-branch sc-bl" src="blossom-branch.svg" alt="">
-<img class="sc-mascot sc-m1 sc-bob" src="mascot-tuna.png" alt="">
-<img class="sc-mascot sc-m2 sc-bob" src="mascot-octopus.png" alt="">
+<img class="sc-mascot sc-m1 sc-bob" src="mascot-supahsushi.png" alt="">
+<img class="sc-mascot sc-m2 sc-bob" src="mascot-tuna.png" alt="">
 </div>
 
 <div class="grain-overlay"></div>
@@ -90,6 +108,9 @@ body{background:#1b1109;color:#f4ded0;-webkit-font-smoothing:antialiased}
 <a class="bg-primary-container text-on-primary-container px-6 py-2 rounded-full font-label-sm text-label-sm uppercase tracking-widest hover:opacity-90 transition-opacity" href="JenB-iOS-Developer-Updated.pdf">Resume</a>
 </nav>
 <main class="pt-32 pb-stack-lg">
+<div class="desk-noren" aria-hidden="true"><span>寿</span><span>司</span><span>い</span><span>た</span><span>だ</span><span>き</span></div>
+<div class="desk-hero"><figure><img alt="The Itadaki Task robot sushi chef behind a sushi counter, with Sushi Champloo friends on the shelves" src="itadaki-robot-chef-counter.webp"><figcaption>Welcome to the chef's counter</figcaption></figure></div>
+
 <header class="max-w-container-default mx-auto px-margin-page mb-24">
 <div class="flex flex-col md:flex-row items-center gap-12">
 <img alt="Itadaki Task app icon" class="w-28 h-28 md:w-40 md:h-40 rounded-[2rem] border border-border-high shadow-2xl" src="itadaki-icon.png">
@@ -165,7 +186,7 @@ body{background:#1b1109;color:#f4ded0;-webkit-font-smoothing:antialiased}
 
 <section class="max-w-container-default mx-auto px-margin-page mb-32">
 <div class="text-center mb-12">
-<span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest">Coming soon in version 1.1</span>
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest">Now live in version 1.1</span>
 <h2 class="font-section-header text-section-header text-on-surface mt-3 mb-6">Opening the restaurant on iPhone Duo</h2>
 <p class="font-lead-text text-lead-text text-on-surface-variant max-w-3xl mx-auto">For version 1.1, I turned Itadaki Task into a true to-do list and gave it layouts made for iPhone Duo. Unfolded, Chef sits on one side and the whole list on the other. Characters and badges open like a book, with the art on the left and the details on the right. Folded, each page stays in one piece and scrolls.</p>
 </div>

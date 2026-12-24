@@ -82,3 +82,7 @@ pre, code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace !importa
 @media (max-width: 640px) { .sc-mascot { width: 70px; } .sc-m1 { top: 84px; } .sc-tr { top: 1300px; } }
 body > *:not(.sc-deco) { position: relative; z-index: 1; }
 body > nav.fixed, body > header.fixed, body > .fixed { position: fixed; z-index: 50; }
+
+/* Breathing room between the page links and the Resume button */
+nav.fixed { gap: 28px; }
+nav.fixed > a:last-child { margin-left: 16px; flex-shrink: 0; }
