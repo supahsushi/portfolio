@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="manual.css">
+  <link rel="stylesheet" href="booklet.css?v=field-book-1">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to the manual</a>
@@ -39,6 +40,7 @@
           <a class="button button-primary" href="#focus">Learn the Focus Timer</a>
           <a class="button button-secondary" href="index.html">iPhone &amp; iPad Manual</a>
         </div>
+        <p class="zoom-note"><b>+</b> Tap any reference image to see it full size.</p>
       </div>
       <div class="quest-card" aria-label="Your first five minutes">
         <div class="quest-card-title">Your First Quest</div>
@@ -50,8 +52,10 @@
         </ol>
       </div>
     </section>
+    <aside class="book-index" aria-label="Manual contents"><p>FIELD BOOK · TABLE OF CONTENTS</p><nav aria-label="Chapter index"><a href="#focus"><span aria-hidden="true">02</span>Focus Timer</a><a href="#two-pages"><span aria-hidden="true">03</span>Fold &amp; Unfold</a><a href="#faq"><span aria-hidden="true">04</span>FAQ</a><a href="#support-camp"><span aria-hidden="true">05</span>Support</a><a href="index.html" class="duo-index"><span aria-hidden="true">✦</span>Main Manual</a></nav></aside>
 
-    <section id="focus" class="chapter content-chapter focus-chapter">
+
+    <section id="focus" class="chapter content-chapter focus-chapter" data-folio="P. 02">
       <div class="section-heading"><p class="eyebrow">New Here? Read This</p><h2>Meet the Focus Timer</h2><p>Pick one quest, choose how long to work on it, and Neuro Venture counts down while you do it. It is a gentle way to start a task when starting is the hard part.</p></div>
       <div class="tip tip-gold"><span>⏱</span><p><strong>Look for the little green timer icon</strong> on a quest, just left of its XP. That is how you start a countdown. The big <strong>Start Quest</strong> button does not start a timer.</p></div>
       <div class="focus-steps">
@@ -85,7 +89,7 @@
       <div class="tip"><span>✦</span><p><strong>Outside the app:</strong> while a timer runs, a small black pill by the camera shows the time left.</p></div>
     </section>
 
-    <section id="two-pages" class="chapter content-chapter">
+    <section id="two-pages" class="chapter content-chapter" data-folio="P. 03">
       <div class="section-heading"><p class="eyebrow">One App, Two Shapes</p><h2>Fold &amp; Unfold</h2><p>You can switch any time. If you are typing a reminder, your text stays put.</p></div>
       <div class="device-panel">
         <article class="device-step"><figure><img src="assets/iphone-duo/home-folded.jpg" alt="Home on a folded iPhone Duo" loading="lazy"></figure><div><span>Folded</span><h3>Everything on one page</h3><p>Your hero is at the top, with your quests below. While you type a reminder, your hero steps aside so you can see the box.</p></div></article>
@@ -95,7 +99,7 @@
       <div class="tip"><span>✦</span><p><strong>Everything else works the same.</strong> For habits, badges, rewards, widgets, and Premium, see the <a href="index.html">main manual</a>.</p></div>
     </section>
 
-    <section id="faq" class="chapter faq-section">
+    <section id="faq" class="chapter faq-section" data-folio="P. 04">
       <div class="section-heading"><p class="eyebrow">Help from the Guild</p><h2>iPhone Duo FAQ</h2></div>
       <div class="faq-list">
         <details><summary>Why don't I see two pages?</summary><p>Update to version 1.5 or later and unfold your iPhone Duo all the way. If you turn it to portrait, Neuro Venture uses the regular iPhone layout.</p></details>
@@ -104,7 +108,7 @@
       </div>
     </section>
 
-    <section class="chapter support-section">
+    <section id="support-camp" class="chapter support-section" data-folio="P. 05">
       <div><p class="eyebrow">Support Camp</p><h2>Need Help?</h2><p>Have a question, an idea, or a problem with your adventure? Send a message from your preferred mail app.</p></div>
       <div class="support-links">
         <a href="mailto:bentulj4@gmail.com?subject=Neuro%20Venture%20Feedback" aria-label="Compose an email with the subject Neuro Venture Feedback">Send Feedback <small>Compose Mail</small></a>
@@ -121,5 +125,6 @@
     <p>Real-life tasks become quests.</p>
   </footer>
   <script src="manual.js"></script>
+  <script src="booklet.js?v=field-book-1"></script>
 </body>
 </html>
