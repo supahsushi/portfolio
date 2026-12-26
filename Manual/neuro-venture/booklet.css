@@ -255,3 +255,11 @@ footer{padding:1rem max(1.5rem,calc((100% - 1060px)/2));font-size:.72rem;}
 .viewer-ring[hidden]{display:none;}
 @media(max-width:900px){.hero h1 br{display:initial;}}
 @media(max-width:640px){.hero h1{font-size:clamp(1.6rem,6.9vw,2.45rem);}}
+/* Showcase the character artwork and unlockable skins at a more generous
+   reference size, without changing the rest of the compact manual. */
+#premium .premium-visual img {max-height:540px;max-width:100%;}
+#rewards .tablet-shot img {max-height:410px;max-width:100%;}
+@media(max-width:640px){
+  #premium .premium-visual img {max-height:min(500px,130vw);}
+  #rewards .tablet-shot img {max-height:min(400px,115vw);}
+}
